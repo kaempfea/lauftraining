@@ -2455,15 +2455,48 @@ p:last-child {
   border-color: var(--border-medium);
 }
 
+.chapter-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-sand);
+  margin-bottom: 0.35rem;
+}
+
+.chapter-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.chapter-card:hover .chapter-card-media img {
+  transform: scale(1.035);
+}
+
 .chapter-card--capstone {
   grid-column: 1 / -1;
   background-color: var(--bg-pine);
   color: var(--ink-inverse);
   border-color: var(--border-inverse);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 1.25rem 2.5rem;
+  gap: 1.5rem 2.5rem;
+}
+
+.chapter-card--capstone .chapter-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chapter-card--capstone .chapter-card-media {
+  margin-bottom: 0;
+  border: 1px solid var(--border-inverse);
+  background-color: var(--bg-pine-soft);
 }
 
 .chapter-card--capstone h3 {
@@ -2480,9 +2513,9 @@ p:last-child {
 
 .chapter-card--capstone .chapter-link {
   color: var(--ink-inverse);
-  border-top: none;
-  padding-top: 0;
-  margin-top: 0;
+  border-top: 1px solid var(--border-inverse);
+  padding-top: 0.95rem;
+  margin-top: 0.5rem;
 }
 
 .chapter-card--capstone .chapter-tag {
@@ -2534,6 +2567,10 @@ p:last-child {
   font-weight: 600;
   color: var(--bg-pine);
   transition: gap var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+[data-theme='dark'] .chapter-link {
+  color: var(--ink-primary);
 }
 
 .chapter-card:hover .chapter-link {
@@ -2598,8 +2635,99 @@ p:last-child {
   color: var(--accent-track);
 }
 
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+}
+
 .page-hero-inner {
   max-width: 780px;
+}
+
+.page-hero-grid .page-hero-inner {
+  max-width: none;
+}
+
+.page-hero-media {
+  position: relative;
+}
+
+.page-hero-photo {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-pine);
+  box-shadow: var(--shadow-photo);
+  border: 1px solid var(--border-subtle);
+}
+
+.page-hero--pine .page-hero-photo {
+  border-color: var(--border-inverse);
+}
+
+.page-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.page-hero-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.page-hero-caption strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.page-hero-caption > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.page-hero--pine .page-hero-caption,
+.section--pine .page-hero-caption {
+  color: var(--ink-inverse-muted);
+}
+
+.page-hero--pine .page-hero-caption strong,
+.section--pine .page-hero-caption strong {
+  color: var(--ink-inverse);
+}
+
+.section--pine .editorial-visual-frame {
+  border-color: var(--border-inverse);
+}
+
+.editorial-visual-banner {
+  margin-bottom: 2rem;
+}
+
+.editorial-visual-frame {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  background-color: var(--bg-pine);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.editorial-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
 }
 
 .page-hero h1 {
@@ -2913,7 +3041,8 @@ p:last-child {
   .about-grid,
   .contact-grid,
   .progression-strip,
-  .split-cards {
+  .split-cards,
+  .page-hero-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2975,6 +3104,15 @@ p:last-child {
   .chapter-pager,
   .timeline-row {
     grid-template-columns: 1fr;
+  }
+
+  .editorial-visual-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .page-hero-caption {
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
   .pager-link--next {
