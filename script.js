@@ -69,9 +69,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     1c. Gentle Forest & Mountain Soundscape (Web Audio API, Default On)
+     1c. Gentle Forest & Mountain Soundscape (Web Audio API, Click-to-Start)
      ------------------------------------------------------------------------ */
-  const SOUND_KEY = 'spurwechsel-sound';
   const soundToggle = document.getElementById('sound-toggle');
 
   let audioCtx = null;
@@ -79,38 +78,18 @@
   let birdTimer = null;
   let isAudioPlaying = false;
 
-  function getSavedSoundPref() {
-    try {
-      const saved = localStorage.getItem(SOUND_KEY);
-      if (saved === 'off' || saved === 'on') return saved;
-    } catch (_) {
-      /* ignore storage restrictions */
-    }
-    return 'on'; // Default on
-  }
-
-  function saveSoundPref(val) {
-    try {
-      localStorage.setItem(SOUND_KEY, val);
-    } catch (_) {
-      /* ignore storage restrictions */
-    }
-  }
-
-  function updateSoundButton(enabled, playing) {
+  function updateSoundButton(playing) {
     if (!soundToggle) return;
-    soundToggle.setAttribute('aria-pressed', String(enabled));
-    soundToggle.classList.toggle('is-playing', Boolean(enabled && playing));
-    if (!enabled) {
-      soundToggle.setAttribute('aria-label', 'Waldklang einschalten');
-      soundToggle.setAttribute('title', 'Sanfte Naturgeräusche einschalten');
-    } else if (playing) {
-      soundToggle.setAttribute('aria-label', 'Waldklang stummschalten');
-      soundToggle.setAttribute('title', 'Waldklang aktiv — klicken zum Stummschalten');
-    } else {
-      soundToggle.setAttribute('aria-label', 'Waldklang starten oder stummschalten');
-      soundToggle.setAttribute('title', 'Waldklang bereit (startet sanft beim ersten Klick)');
-    }
+    soundToggle.setAttribute('aria-pressed', String(playing));
+    soundToggle.classList.toggle('is-playing', Boolean(playing));
+    soundToggle.setAttribute(
+      'aria-label',
+      playing ? 'Waldklang stummschalten' : 'Waldklang einschalten'
+    );
+    soundToggle.setAttribute(
+      'title',
+      playing ? 'Waldklang aktiv — klicken zum Ausschalten' : 'Sanfte Naturgeräusche abspielen'
+    );
   }
 
   function createPinkNoiseBuffer(ctx, durationSec) {
@@ -136,11 +115,10 @@
         b3 = 0.86650 * b3 + white * 0.3104856;
         b4 = 0.55000 * b4 + white * 0.5329522;
         b5 = -0.7616 * b5 - white * 0.0168980;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.065;
         b6 = white * 0.115926;
       }
 
-      // Smooth crossfade at loop edges to avoid any seam
       const fadeSamples = Math.min(2048, Math.floor(length / 10));
       for (let i = 0; i < fadeSamples; i += 1) {
         const t = i / fadeSamples;
@@ -151,18 +129,21 @@
     return buffer;
   }
 
-  function scheduleDistantBird() {
+  function scheduleDistantBird(initialDelayMs) {
     if (!audioCtx || !masterGain || !isAudioPlaying) return;
-    const delayMs = 6500 + Math.random() * 8500;
+    const delayMs = typeof initialDelayMs === 'number'
+      ? initialDelayMs
+      : 5500 + Math.random() * 7500;
+
     birdTimer = window.setTimeout(() => {
       if (!audioCtx || audioCtx.state !== 'running' || !isAudioPlaying) return;
 
       const now = audioCtx.currentTime;
       const notes = Math.random() > 0.45 ? 2 : 3;
-      const baseFreq = 2650 + Math.random() * 850;
+      const baseFreq = 2600 + Math.random() * 800;
 
       for (let n = 0; n < notes; n += 1) {
-        const start = now + n * (0.14 + Math.random() * 0.06);
+        const start = now + n * (0.14 + Math.random() * 0.05);
         const dur = 0.09 + Math.random() * 0.05;
 
         const osc = audioCtx.createOscillator();
@@ -172,16 +153,16 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(baseFreq * (n % 2 === 0 ? 1 : 0.92), start);
         osc.frequency.exponentialRampToValueAtTime(
-          baseFreq * (n % 2 === 0 ? 1.14 : 0.84),
+          baseFreq * (n % 2 === 0 ? 1.15 : 0.84),
           start + dur
         );
 
         filter.type = 'bandpass';
         filter.frequency.value = baseFreq;
-        filter.Q.value = 1.6;
+        filter.Q.value = 1.5;
 
         env.gain.setValueAtTime(0.0001, start);
-        env.gain.linearRampToValueAtTime(0.022, start + dur * 0.35);
+        env.gain.linearRampToValueAtTime(0.032, start + dur * 0.35);
         env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
 
         osc.connect(filter);
@@ -208,26 +189,26 @@
 
     const pinkBuffer = createPinkNoiseBuffer(audioCtx, 6);
 
-    // Layer 1: Gentle wind through pine trees (slowly breathing bandpass)
+    // Layer 1: Gentle wind through pine trees
     const windSrc = audioCtx.createBufferSource();
     windSrc.buffer = pinkBuffer;
     windSrc.loop = true;
 
     const windFilter = audioCtx.createBiquadFilter();
     windFilter.type = 'bandpass';
-    windFilter.frequency.value = 420;
-    windFilter.Q.value = 0.85;
+    windFilter.frequency.value = 430;
+    windFilter.Q.value = 0.8;
 
     const windLfo = audioCtx.createOscillator();
     windLfo.type = 'sine';
-    windLfo.frequency.value = 0.065;
+    windLfo.frequency.value = 0.07;
     const windLfoDepth = audioCtx.createGain();
-    windLfoDepth.gain.value = 175;
+    windLfoDepth.gain.value = 180;
     windLfo.connect(windLfoDepth);
     windLfoDepth.connect(windFilter.frequency);
 
     const windGain = audioCtx.createGain();
-    windGain.gain.value = 0.65;
+    windGain.gain.value = 0.72;
 
     windSrc.connect(windFilter);
     windFilter.connect(windGain);
@@ -240,24 +221,24 @@
 
     const brookBand = audioCtx.createBiquadFilter();
     brookBand.type = 'bandpass';
-    brookBand.frequency.value = 880;
-    brookBand.Q.value = 1.3;
+    brookBand.frequency.value = 920;
+    brookBand.Q.value = 1.25;
 
     const brookSoften = audioCtx.createBiquadFilter();
     brookSoften.type = 'highshelf';
-    brookSoften.frequency.value = 1900;
-    brookSoften.gain.value = -9;
+    brookSoften.frequency.value = 2000;
+    brookSoften.gain.value = -8;
 
     const brookLfo = audioCtx.createOscillator();
     brookLfo.type = 'sine';
-    brookLfo.frequency.value = 0.24;
+    brookLfo.frequency.value = 0.25;
     const brookLfoDepth = audioCtx.createGain();
-    brookLfoDepth.gain.value = 110;
+    brookLfoDepth.gain.value = 120;
     brookLfo.connect(brookLfoDepth);
     brookLfoDepth.connect(brookBand.frequency);
 
     const brookGain = audioCtx.createGain();
-    brookGain.gain.value = 0.24;
+    brookGain.gain.value = 0.28;
 
     brookSrc.connect(brookBand);
     brookBand.connect(brookSoften);
@@ -277,25 +258,20 @@
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(0.24, now + fadeSeconds);
+    masterGain.gain.linearRampToValueAtTime(0.42, now + fadeSeconds);
 
     isAudioPlaying = true;
-    updateSoundButton(true, true);
+    updateSoundButton(true);
     if (birdTimer) window.clearTimeout(birdTimer);
-    scheduleDistantBird();
+    scheduleDistantBird(2400);
   }
 
-  function startNatureSound(fadeSeconds, fromUserGesture) {
-    if (!buildAudioGraph() || !audioCtx || !masterGain) return false;
+  function startNatureSound() {
+    if (!buildAudioGraph() || !audioCtx || !masterGain) return;
 
     if (audioCtx.state === 'running') {
-      beginFadeIn(fadeSeconds);
-      return true;
-    }
-
-    if (!fromUserGesture) {
-      // Do not await resume() outside a user gesture; Chrome keeps that promise pending forever
-      return false;
+      beginFadeIn(1.2);
+      return;
     }
 
     try {
@@ -303,21 +279,18 @@
       if (resumePromise && typeof resumePromise.then === 'function') {
         resumePromise
           .then(() => {
-            if (getSavedSoundPref() === 'on' && audioCtx && audioCtx.state === 'running') {
-              beginFadeIn(fadeSeconds);
+            if (audioCtx && audioCtx.state === 'running') {
+              beginFadeIn(1.2);
             }
           })
           .catch(() => {});
       }
-      // If browser transitioned synchronously
       if (audioCtx.state === 'running') {
-        beginFadeIn(fadeSeconds);
-        return true;
+        beginFadeIn(1.2);
       }
     } catch (_) {
-      return false;
+      /* ignore audio errors */
     }
-    return false;
   }
 
   function stopNatureSound() {
@@ -330,60 +303,24 @@
       const now = audioCtx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-      masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+      masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
       window.setTimeout(() => {
         if (!isAudioPlaying && audioCtx && audioCtx.state === 'running') {
           audioCtx.suspend().catch(() => {});
         }
-      }, 450);
+      }, 400);
     }
-    updateSoundButton(false, false);
+    updateSoundButton(false);
   }
 
-  const initialSoundOn = getSavedSoundPref() === 'on';
-  updateSoundButton(initialSoundOn, false);
-
-  function armFirstInteractionUnlock() {
-    const cleanup = () => {
-      document.removeEventListener('pointerdown', unlock, true);
-      document.removeEventListener('click', unlock, true);
-      document.removeEventListener('keydown', unlock, true);
-    };
-
-    const unlock = (event) => {
-      if (soundToggle && soundToggle.contains(event.target)) {
-        cleanup();
-        return;
-      }
-      if (getSavedSoundPref() === 'on' && !isAudioPlaying) {
-        startNatureSound(2.0, true);
-      }
-      cleanup();
-    };
-
-    document.addEventListener('pointerdown', unlock, { capture: true, passive: true });
-    document.addEventListener('click', unlock, { capture: true, passive: true });
-    document.addEventListener('keydown', unlock, { capture: true, passive: true });
-  }
-
-  if (initialSoundOn) {
-    // Arm gesture unlock immediately; if browser allows instant autoplay it starts right away
-    const startedImmediately = startNatureSound(2.0, false);
-    if (!startedImmediately) {
-      updateSoundButton(true, false);
-      armFirstInteractionUnlock();
-    }
-  }
+  updateSoundButton(false);
 
   if (soundToggle) {
     soundToggle.addEventListener('click', () => {
-      const currentlyEnabled = getSavedSoundPref() === 'on';
-      if (currentlyEnabled) {
-        saveSoundPref('off');
+      if (isAudioPlaying) {
         stopNatureSound();
       } else {
-        saveSoundPref('on');
-        startNatureSound(1.4, true);
+        startNatureSound();
       }
     });
   }
