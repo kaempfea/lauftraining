@@ -1,4 +1,4 @@
-# Lauftraining — Website für Laufcoaching & Laufwissen
+# Spurwechsel · Trail & Mind — Dr. Andra Kämpfer
 
 Statische Multi-Page-Website (reines HTML, CSS und JavaScript — ohne Build-Schritt) für den Auftritt als zertifizierte Lauftrainerin, veröffentlicht über **GitHub Pages**:
 
