@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Laufweise Logo — Dr. Andra Kämpfer">
+  <circle cx="32" cy="32" r="30" fill="#1A2D26" />
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#F7F5F0" stroke-opacity="0.18" stroke-width="1.2" />
+  <!-- Minimalist trail mountain ridge -->
+  <path
+    d="M12 39 L24 22 L33 32 L41 20 L52 39"
+    fill="none"
+    stroke="#F7F5F0"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Winding running path / horizon arc in terracotta -->
+  <path
+    d="M15 46 C23 41, 29 44, 34 38 C38 33, 43 34, 49 31"
+    fill="none"
+    stroke="#D96B4B"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+  <!-- Horizon sun / clarity dot -->
+  <circle cx="24" cy="14" r="2.2" fill="#D96B4B" />
+</svg>

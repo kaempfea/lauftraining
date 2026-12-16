@@ -14,6 +14,61 @@
   }
 
   /* ------------------------------------------------------------------------
+     1b. Theme Toggle (Light / Deep Forest Green Dark Mode)
+     ------------------------------------------------------------------------ */
+  const THEME_KEY = 'laufweise-theme';
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute(
+        'aria-label',
+        isDark ? 'Hellen Modus aktivieren' : 'Dunklen Modus (Waldgrün) aktivieren'
+      );
+      themeToggle.setAttribute(
+        'title',
+        isDark ? 'Zum hellen Modus wechseln' : 'Zum dunkelgrünen Dark Mode wechseln'
+      );
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#14231D' : '#1A2D26');
+    }
+  }
+
+  function getInitialTheme() {
+    const existing = document.documentElement.getAttribute('data-theme');
+    if (existing === 'dark' || existing === 'light') return existing;
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (_) {
+      /* ignore storage restrictions */
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  applyTheme(getInitialTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (_) {
+        /* ignore storage restrictions */
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      2. Desktop Navigation Dropdown ("Laufwissen")
      ------------------------------------------------------------------------ */
   const dropdownBtn = document.getElementById('nav-dropdown-btn');

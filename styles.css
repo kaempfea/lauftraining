@@ -66,6 +66,178 @@
 }
 
 /* ==========================================================================
+   Dark Mode — Deep Forest Pine Theme
+   ========================================================================== */
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Deep Forest Green Surfaces */
+  --bg-paper: hsl(158, 28%, 11%);
+  --bg-sand: hsl(158, 24%, 14.5%);
+  --bg-card: hsl(158, 22%, 17.5%);
+  --bg-pine: hsl(158, 32%, 8%);
+  --bg-pine-soft: hsl(158, 25%, 13.5%);
+  --bg-pine-tint: hsl(156, 22%, 21%);
+
+  /* Warm Chalk Ink */
+  --ink-primary: hsl(40, 28%, 94%);
+  --ink-secondary: hsl(40, 14%, 78%);
+  --ink-muted: hsl(154, 10%, 62%);
+  --ink-inverse: hsl(40, 28%, 96%);
+  --ink-inverse-secondary: hsl(40, 14%, 78%);
+  --ink-inverse-muted: hsl(154, 10%, 60%);
+
+  /* Luminous Terracotta & Sage Accents */
+  --accent-track: hsl(13, 68%, 60%);
+  --accent-track-hover: hsl(13, 74%, 66%);
+  --accent-track-soft: hsla(13, 62%, 55%, 0.18);
+  --accent-sage: hsl(146, 42%, 70%);
+  --accent-sage-soft: hsla(148, 34%, 44%, 0.22);
+  --accent-amber: hsl(38, 76%, 62%);
+  --accent-amber-soft: hsla(38, 62%, 50%, 0.18);
+
+  /* Hairlines & Elevated Shadows */
+  --border-subtle: hsla(40, 28%, 94%, 0.11);
+  --border-medium: hsla(40, 28%, 94%, 0.22);
+  --border-inverse: hsla(40, 28%, 96%, 0.14);
+  --border-inverse-strong: hsla(40, 28%, 96%, 0.28);
+  --shadow-soft: 0 16px 36px -12px hsla(158, 45%, 3%, 0.55);
+  --shadow-card: 0 4px 16px -4px hsla(158, 45%, 3%, 0.42);
+  --shadow-photo: 0 24px 52px -18px hsla(158, 45%, 3%, 0.65);
+}
+
+[data-theme='dark'] .site-header {
+  background-color: hsla(158, 28%, 11%, 0.88);
+}
+
+[data-theme='dark'] .btn--primary {
+  background-color: var(--ink-primary);
+  color: hsl(158, 28%, 11%);
+}
+
+[data-theme='dark'] .btn--primary:hover {
+  background-color: var(--accent-track);
+  color: var(--ink-inverse);
+}
+
+[data-theme='dark'] .btn--ghost:hover {
+  background-color: hsla(40, 28%, 94%, 0.08);
+}
+
+[data-theme='dark'] .zone-tag--tempo {
+  color: hsl(14, 80%, 76%);
+}
+
+[data-theme='dark'] .zone-tag--recover {
+  color: hsl(38, 82%, 74%);
+}
+
+[data-theme='dark'] .zone-row-pace,
+[data-theme='dark'] .chapter-link,
+[data-theme='dark'] .form-status {
+  color: var(--ink-primary);
+}
+
+[data-theme='dark'] .checklist-counter {
+  color: var(--accent-sage);
+}
+
+[data-theme='dark'] .checklist-item.is-checked {
+  border-color: hsla(146, 42%, 70%, 0.34);
+}
+
+[data-theme='dark'] .seg-btn[aria-selected='true'],
+[data-theme='dark'] .pill-btn[aria-pressed='true'],
+[data-theme='dark'] .faq-item[open] .faq-plus {
+  background-color: var(--accent-track);
+  border-color: var(--accent-track);
+  color: var(--ink-inverse);
+}
+
+[data-theme='dark'] .ratio-seg--easy,
+[data-theme='dark'] .cycle-bar {
+  background-color: hsl(156, 26%, 26%);
+  color: var(--ink-inverse);
+}
+
+[data-theme='dark'] .cycle-bar--w4 {
+  background-color: var(--accent-track);
+}
+
+[data-theme='dark'] .nav-dropdown-menu li a:hover,
+[data-theme='dark'] .nav-dropdown-menu li a[aria-current='page'] {
+  color: var(--ink-primary);
+}
+
+[data-theme='dark'] .mobile-drawer .btn {
+  color: hsl(158, 28%, 11%);
+}
+
+/* Theme Toggle Button & Brand Mark Refinement */
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: transparent;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-track);
+  color: var(--accent-track);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme='dark'] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+
+.brand-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-top: 0.16rem;
+}
+
+.footer-brand .brand-sub {
+  color: var(--ink-inverse-muted);
+}
+
+/* ==========================================================================
    Reset & Base
    ========================================================================== */
 
@@ -90,6 +262,9 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-paper);
   overflow-x: hidden;
+  transition:
+    background-color 260ms var(--ease-out),
+    color 260ms var(--ease-out);
 }
 
 img {
