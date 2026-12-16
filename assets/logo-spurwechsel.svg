@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Spurwechsel — Dr. Andra Kämpfer">
+  <defs>
+    <clipPath id="sw-full-light-clip">
+      <circle cx="32" cy="32" r="28.5" />
+    </clipPath>
+  </defs>
+
+  <!-- Emblem: Weg am Berg vorbei & neue Spur auf den Gipfel -->
+  <g>
+    <circle cx="32" cy="32" r="30" fill="#1A2D26" />
+    <g clip-path="url(#sw-full-light-clip)">
+      <path d="M2 46 L17.5 26.5 L28 37 L62 46 Z" fill="#21382E" />
+      <path d="M4 42.5 L17.5 26.5 L25 34" fill="none" stroke="#F7F5F0" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M14 48 L41 15.5 L61 48 Z" fill="#2B483C" />
+      <path d="M15.5 46.5 L41 15.5 L59.5 46" fill="none" stroke="#F7F5F0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M12.5 32.5 L8.8 37.8 L10.6 37.8 L7.8 43.5 L17.2 43.5 L14.4 37.8 L16.2 37.8 Z" fill="#649A7E" />
+      <path d="M20.5 36 L17.8 39.8 L19.1 39.8 L17 43.5 L24 43.5 L21.9 39.8 L23.2 39.8 Z" fill="#47765E" />
+      <path d="M53 35.5 L50 39.8 L51.4 39.8 L49 44.5 L57 44.5 L54.6 39.8 L56 39.8 Z" fill="#5A8F73" />
+      <path d="M2 45.5 Q32 43 62 46 L62 63 L2 63 Z" fill="#12211B" />
+      <path d="M22.5 50.3 Q39 49.8, 57 52.5" fill="none" stroke="#F7F5F0" stroke-opacity="0.48" stroke-width="2.1" stroke-dasharray="4 3.4" stroke-linecap="round" />
+      <path d="M7 51.5 Q14.5 50.8, 20.5 50.3 C27.5 49.7, 36 47.2, 39.5 42.2 C42.5 38, 30.5 36.2, 33 31.2 C35.2 26.8, 43.2 26, 41 16.8" fill="none" stroke="#DF7253" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="41" cy="15.5" r="2.4" fill="#DF7253" stroke="#F7F5F0" stroke-width="1.1" />
+    </g>
+    <circle cx="32" cy="32" r="29" fill="none" stroke="#F7F5F0" stroke-opacity="0.34" stroke-width="1.5" />
+  </g>
+
+  <!-- Wordmark (Light background version) -->
+  <text
+    x="74"
+    y="28"
+    fill="#1A231F"
+    font-family="Fraunces, Georgia, 'Times New Roman', serif"
+    font-size="24"
+    font-weight="600"
+    letter-spacing="-0.4"
+  >Spurwechsel</text>
+
+  <!-- Subtle Spurwechsel divider line -->
+  <path
+    d="M74 40.5 L94 40.5 C100 40.5, 102 37.5, 108 37.5 L128 37.5"
+    fill="none"
+    stroke="#C75435"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+  <line x1="133" y1="37.5" x2="210" y2="37.5" stroke="#1A231F" stroke-opacity="0.2" stroke-width="1" />
+
+  <text
+    x="74"
+    y="54"
+    fill="#53625C"
+    font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="9.8"
+    font-weight="600"
+    letter-spacing="1.6"
+  >DR. ANDRA KÄMPFER</text>
+</svg>

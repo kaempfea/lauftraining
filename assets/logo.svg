@@ -1,71 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Spurwechsel Logo — Wald, Berge und Trail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Spurwechsel Logo — Weg am Berg vorbei und neue Spur auf den Gipfel">
   <defs>
-    <clipPath id="emblem-clip">
+    <clipPath id="sw-mountain-clip">
       <circle cx="32" cy="32" r="28.5" />
     </clipPath>
   </defs>
 
-  <!-- Deep forest pine badge background -->
+  <!-- Deep forest pine emblem background -->
   <circle cx="32" cy="32" r="30" fill="#1A2D26" />
 
-  <g clip-path="url(#emblem-clip)">
-    <!-- Warm morning sun floating cleanly in open sky -->
-    <circle cx="32" cy="12.5" r="2.6" fill="#DF7253" />
+  <g clip-path="url(#sw-mountain-clip)">
+    <!-- Distant secondary ridge (left-back) -->
+    <path d="M2 46 L17.5 26.5 L28 37 L62 46 Z" fill="#21382E" />
+    <path d="M4 42.5 L17.5 26.5 L25 34" fill="none" stroke="#F7F5F0" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Layered mountain silhouette -->
-    <path
-      d="M2 43 L22 19 L32.5 29 L43 17 L62 43 Z"
-      fill="#264036"
-    />
+    <!-- Main hero mountain (Berge) -->
+    <path d="M14 48 L41 15.5 L61 48 Z" fill="#2B483C" />
+    <path d="M15.5 46.5 L41 15.5 L59.5 46" fill="none" stroke="#F7F5F0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Crisp alpine mountain ridge in warm ivory -->
-    <path
-      d="M5 38.5 L22 19 L32.5 29 L43 17 L59 38.5"
-      fill="none"
-      stroke="#F7F5F0"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
+    <!-- Pine forest along the foothills (Wald) -->
+    <path d="M12.5 32.5 L8.8 37.8 L10.6 37.8 L7.8 43.5 L17.2 43.5 L14.4 37.8 L16.2 37.8 Z" fill="#649A7E" />
+    <path d="M20.5 36 L17.8 39.8 L19.1 39.8 L17 43.5 L24 43.5 L21.9 39.8 L23.2 39.8 Z" fill="#47765E" />
+    <path d="M53 35.5 L50 39.8 L51.4 39.8 L49 44.5 L57 44.5 L54.6 39.8 L56 39.8 Z" fill="#5A8F73" />
 
-    <!-- Subtle ridge depth line on main peak -->
+    <!-- Dark valley ground -->
+    <path d="M2 45.5 Q32 43 62 46 L62 63 L2 63 Z" fill="#12211B" />
+
+    <!-- Old track continuing flat past the side of the mountain (ab Abzweigung gestrichelt) -->
     <path
-      d="M43 17 L40.5 24.5 L44.5 28.5"
+      d="M22.5 50.3 Q39 49.8, 57 52.5"
       fill="none"
       stroke="#F7F5F0"
       stroke-opacity="0.48"
-      stroke-width="1.35"
+      stroke-width="2.1"
+      stroke-dasharray="4 3.4"
+      stroke-linecap="round"
+    />
+
+    <!-- Active Spurwechsel: incoming path branches off the flat lane and winds up onto the mountain summit -->
+    <path
+      d="M7 51.5 Q14.5 50.8, 20.5 50.3 C27.5 49.7, 36 47.2, 39.5 42.2 C42.5 38, 30.5 36.2, 33 31.2 C35.2 26.8, 43.2 26, 41 16.8"
+      fill="none"
+      stroke="#DF7253"
+      stroke-width="3"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
 
-    <!-- Dark forest valley floor -->
-    <path
-      d="M2 44.5 Q32 40.5 62 44.5 L62 63 L2 63 Z"
-      fill="#12211B"
-    />
-
-    <!-- Left 2-tier pine tree (Wald) cleanly below mountain line -->
-    <path
-      d="M16.5 31 L11.8 38 L14.2 38 L10.2 45.5 L22.8 45.5 L18.8 38 L21.2 38 Z"
-      fill="#659B7F"
-    />
-    <rect x="15.5" y="45.2" width="2" height="3.2" rx="0.6" fill="#3D6752" />
-
-    <!-- Right 2-tier pine tree (Wald) cleanly below mountain line -->
-    <path
-      d="M47.5 30 L42.8 37.5 L45.2 37.5 L41.2 45.5 L53.8 45.5 L49.8 37.5 L52.2 37.5 Z"
-      fill="#659B7F"
-    />
-    <rect x="46.5" y="45.2" width="2" height="3.2" rx="0.6" fill="#3D6752" />
-
-    <!-- Centered winding terracotta trail ("Spurwechsel") leading into the valley -->
-    <path
-      d="M25.5 61 C26.5 52, 36.5 49.5, 33 42.5 C30.5 37.5, 32.2 34.5, 32.5 32.2 C33.4 34.6, 33.4 37.6, 36.8 42.2 C42 49, 34 52.5, 36.5 61 Z"
-      fill="#DF7253"
-    />
+    <!-- Summit marker at the peak -->
+    <circle cx="41" cy="15.5" r="2.4" fill="#DF7253" stroke="#F7F5F0" stroke-width="1.1" />
   </g>
 
-  <!-- Crisp outer framing ring for sharp presence in both Light & Dark Mode -->
+  <!-- Crisp outer framing ring -->
   <circle cx="32" cy="32" r="29" fill="none" stroke="#F7F5F0" stroke-opacity="0.34" stroke-width="1.5" />
 </svg>
