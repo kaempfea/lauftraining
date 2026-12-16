@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lauftraining — Fundiertes Laufcoaching, Trainingsaufbau &amp; Laufgrundlagen</title>
+  <meta
+    name="description"
+    content="Zertifizierte Lauftrainerin für nachhaltiges Lauftraining: Erfahre, wie du dein Training sinnvoll aufbaust, sauber läufst und mit dem Pace-Rechner dein richtiges Tempo findest."
+  >
+  <meta name="theme-color" content="#1A2D26">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231A2D26'/%3E%3Crect x='7' y='10' width='18' height='12' rx='6' fill='none' stroke='%23F7F5F0' stroke-width='2.2'/%3E%3Cpath d='M12 16h8' stroke='%23C75435' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Lauftraining Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="6" />
+            <path d="M8 12h8" />
+          </svg>
+        </span>
+        <span>Lauftraining</span>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#trainingsaufbau">Trainingsaufbau</a></li>
+          <li><a class="nav-link" href="#laufgrundlagen">Laufgrundlagen</a></li>
+          <li><a class="nav-link" href="#pace-rechner">Pace-Rechner</a></li>
+          <li><a class="nav-link" href="#angebote">Angebote</a></li>
+          <li><a class="nav-link" href="#ueber-mich">Über mich</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="#kontakt">Kontakt</a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Menü öffnen"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#trainingsaufbau">Trainingsaufbau</a>
+    <a href="#laufgrundlagen">Laufgrundlagen</a>
+    <a href="#pace-rechner">Pace-Rechner</a>
+    <a href="#angebote">Angebote</a>
+    <a href="#ueber-mich">Über mich</a>
+    <a href="#faq">Häufige Fragen</a>
+    <a class="btn btn--primary" href="#kontakt">Erstgespräch anfragen</a>
+  </div>
+
+  <main id="hauptinhalt">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Zertifizierte Lauftrainerin · Training &amp; Technik</span>
+          <h1 id="hero-heading">Bewusst laufen. Nachhaltig stärker werden.</h1>
+          <p class="hero-lead">
+            Ob du gerade erst mit dem Laufen beginnst, nach einer Pause wieder einsteigst oder strukturiert auf deinen nächsten Wettkampf trainierst: Hier findest du einen klaren Leitfaden für gesunden Trainingsaufbau, ökonomische Lauftechnik und dein passendes Tempo.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#trainingsaufbau">Trainingsaufbau entdecken</a>
+            <a class="btn btn--ghost" href="#ueber-mich">Über mich</a>
+          </div>
+          <div class="hero-facts" aria-label="Kernprinzipien des Trainings">
+            <div>
+              <span class="hero-fact-value tnum">80 / 20</span>
+              <span class="hero-fact-label">Lockeres Grundlagentempo vor gezielten Reizen</span>
+            </div>
+            <div>
+              <span class="hero-fact-value tnum">3 + 1</span>
+              <span class="hero-fact-label">Aufbauwochen mit fester Entlastungswoche</span>
+            </div>
+            <div>
+              <span class="hero-fact-value">Individuell</span>
+              <span class="hero-fact-label">Alltagstaugliche Struktur statt Druck</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-photo-frame">
+            <img
+              src="assets/images/hero-runner.jpg"
+              alt="Läuferin im lockeren Morgenlauf auf einem sonnigen Waldweg"
+              width="1408"
+              height="768"
+              fetchpriority="high"
+            >
+          </figure>
+          <div class="hero-caption">
+            <span><strong>Grundlagenausdauer</strong> · Ruhige Einheiten im Gesprächstempo</span>
+            <span>Natur &amp; Alltag</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orientation Bar -->
+    <div class="orientation-strip" aria-label="Schnelleinstieg in die Inhalte">
+      <div class="container orientation-grid">
+        <a class="orientation-item" href="#trainingsaufbau">
+          <span class="orientation-num">01</span>
+          <span class="orientation-title">Trainingsaufbau</span>
+          <span class="orientation-sub">80/20-Regel &amp; Beispielwochen</span>
+        </a>
+        <a class="orientation-item" href="#laufgrundlagen">
+          <span class="orientation-num">02</span>
+          <span class="orientation-title">Laufgrundlagen</span>
+          <span class="orientation-sub">Haltung, Schritt, Atmung &amp; Lauf-ABC</span>
+        </a>
+        <a class="orientation-item" href="#pace-rechner">
+          <span class="orientation-num">03</span>
+          <span class="orientation-title">Pace-Rechner</span>
+          <span class="orientation-sub">Deine Trainingsbereiche berechnen</span>
+        </a>
+        <a class="orientation-item" href="#ueber-mich">
+          <span class="orientation-num">04</span>
+          <span class="orientation-title">Über mich</span>
+          <span class="orientation-sub">Philosophie &amp; Qualifikation</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Section 1: Trainingsaufbau -->
+    <section class="section" id="trainingsaufbau" aria-labelledby="aufbau-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">01 · Trainingslehre</span>
+            <h2 id="aufbau-heading">Wie baue ich mein Lauftraining sinnvoll auf?</h2>
+          </div>
+          <p class="section-lead">
+            Der häufigste Fehler beim Laufen ist ein mittleres „Immer-gleich-Tempo“: zu schnell für echte Regeneration, zu langsam für gezielte Leistungsreize. Ein guter Plan kombiniert ruhige Basis-Kilometer mit klaren Schwerpunkten und bewusster Erholung.
+          </p>
+        </div>
+
+        <!-- 80/20 Principle -->
+        <div class="ratio-card reveal">
+          <div class="ratio-head">
+            <h3>Das 80/20-Prinzip als Fundament</h3>
+            <p>Rund vier Fünftel deiner Laufzeit gehören dem lockeren aeroben Bereich — erst darauf bauen schnellere Einheiten sicher auf.</p>
+          </div>
+          <div class="ratio-bar" role="img" aria-label="Verhältnis von 80 Prozent lockerem Grundlagentraining zu 20 Prozent intensiven Einheiten">
+            <div class="ratio-seg ratio-seg--easy">80 % Locker &amp; aerob (Gesprächstempo)</div>
+            <div class="ratio-seg ratio-seg--hard">20 % Intensiv</div>
+          </div>
+          <div class="ratio-legend">
+            <div>
+              <strong>Warum so viel locker laufen?</strong>
+              Im ruhigen Tempo verbessern sich Herz-Kreislauf-System, Kapillarisierung und Fettstoffwechsel. Gleichzeitig bleiben Sehnen, Bänder und Gelenke belastbar — du kannst konstanter trainieren.
+            </div>
+            <div>
+              <strong>Wofür stehen die 20 %?</strong>
+              Gezielte Tempo-, Fahrtspiel- oder Intervallreize heben deine anaerobe Schwelle und Laufökonomie an — aber nur, wenn du ausgeruht hineingehst.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Building Blocks -->
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">01</span>
+              <span class="zone-tag zone-tag--easy">Grundlage</span>
+            </div>
+            <h3>Lockerer Dauerlauf</h3>
+            <p>
+              Das Rückgrat jeder Woche. Du läufst entspannt in einem Tempo, bei dem du noch ganze Sätze sprechen kannst, ohne nach Luft zu schnappen.
+            </p>
+            <div class="pillar-meta">
+              <strong>Ziel:</strong> Aerobe Basis &amp; Routine · 30–60 Min.
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">02</span>
+              <span class="zone-tag zone-tag--long">Ausdauer</span>
+            </div>
+            <h3>Langer Lauf</h3>
+            <p>
+              Einmal pro Woche etwas länger und bewusst ruhig unterwegs. Er schult Ausdauer, Energiestoffwechsel und die mentale Gelassenheit auf längeren Strecken.
+            </p>
+            <div class="pillar-meta">
+              <strong>Ziel:</strong> Ausdauer &amp; Ermüdungsresistenz · 1×/Woche
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">03</span>
+              <span class="zone-tag zone-tag--tempo">Qualität</span>
+            </div>
+            <h3>Tempo &amp; Intervalle</h3>
+            <p>
+              Kurze, strukturierte Belastungswechsel — etwa Fahrtspiel, Tempodauerlauf oder Intervalle mit Trabpause. Immer mit Ein- und Auslaufen.
+            </p>
+            <div class="pillar-meta">
+              <strong>Ziel:</strong> Tempo &amp; Laufökonomie · ab 3 Läufen/Woche
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">04</span>
+              <span class="zone-tag zone-tag--recover">Anpassung</span>
+            </div>
+            <h3>Regeneration &amp; Kraft</h3>
+            <p>
+              Fortschritt entsteht in der Pause, nicht während der Belastung. Ergänzendes Rumpf- und Fußkrafttraining schützt vor typischen Überlastungsbeschwerden.
+            </p>
+            <div class="pillar-meta">
+              <strong>Ziel:</strong> Verletzungsprophylaxe · 1–2× kurz/Woche
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Sample Training Week -->
+        <div class="planner-box reveal" id="beispielwoche">
+          <div class="planner-header">
+            <div>
+              <h3>So kann eine Laufwoche konkret aussehen</h3>
+              <p>Wähle dein aktuelles Niveau, um eine ausgewogene Wochenstruktur mit Belastung und Erholung zu sehen.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Trainingsniveau wählen">
+              <button
+                class="seg-btn"
+                id="tab-einsteiger"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-level="einsteiger"
+              >
+                Einsteiger · 3×/Woche
+              </button>
+              <button
+                class="seg-btn"
+                id="tab-fortgeschritten"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-level="fortgeschritten"
+              >
+                Fortgeschritten · 4×/Woche
+              </button>
+              <button
+                class="seg-btn"
+                id="tab-halbmarathon"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-level="halbmarathon"
+              >
+                Halbmarathon · 5×/Woche
+              </button>
+            </div>
+          </div>
+
+          <div class="week-grid" id="week-grid" role="tabpanel" aria-labelledby="tab-einsteiger">
+            <!-- Populated dynamically by script.js, with initial fallback -->
+            <div class="day-card day-card--rest">
+              <span class="day-name">Mo</span>
+              <span class="day-title">Ruhetag</span>
+              <span class="day-detail">Alltagsbewegung oder 10 Min. lockere Mobilisation.</span>
+            </div>
+            <div class="day-card">
+              <span class="day-name">Di</span>
+              <span class="zone-tag zone-tag--easy">Grundlage</span>
+              <span class="day-title">Lockerer Lauf</span>
+              <span class="day-detail">25–30 Min. im Gesprächstempo (oder Lauf-Geh-Wechsel).</span>
+            </div>
+            <div class="day-card day-card--rest">
+              <span class="day-name">Mi</span>
+              <span class="zone-tag zone-tag--recover">Kraft</span>
+              <span class="day-title">Stabi &amp; Mobilität</span>
+              <span class="day-detail">15–20 Min. Rumpf, Hüfte und Fußgewölbe kräftigen.</span>
+            </div>
+            <div class="day-card">
+              <span class="day-name">Do</span>
+              <span class="zone-tag zone-tag--easy">Technik</span>
+              <span class="day-title">Dauerlauf + ABC</span>
+              <span class="day-detail">30 Min. ruhig, danach 3 lockere Steigerungen.</span>
+            </div>
+            <div class="day-card day-card--rest">
+              <span class="day-name">Fr</span>
+              <span class="day-title">Ruhetag</span>
+              <span class="day-detail">Regeneration für Sehnen und Muskulatur.</span>
+            </div>
+            <div class="day-card">
+              <span class="day-name">Sa</span>
+              <span class="zone-tag zone-tag--long">Länger</span>
+              <span class="day-title">Wochenend-Lauf</span>
+              <span class="day-detail">35–45 Min. sehr entspannt, ohne Blick auf die Pace.</span>
+            </div>
+            <div class="day-card day-card--rest">
+              <span class="day-name">So</span>
+              <span class="day-title">Aktive Pause</span>
+              <span class="day-detail">Spaziergang, Radfahren oder einfach Beine hochlegen.</span>
+            </div>
+          </div>
+
+          <div class="planner-summary" id="planner-summary">
+            <span><strong>Wochenfokus:</strong> Konstanz aufbauen und den Bewegungsapparat sanft anpassen.</span>
+            <span><strong>Richtwert:</strong> ca. 1,5–2 Std. Laufzeit · 100 % locker</span>
+          </div>
+        </div>
+
+        <!-- 3+1 Progression Principle -->
+        <div class="progression-strip reveal">
+          <div>
+            <h3>Sicher steigern: Der 3+1-Rhythmus</h3>
+            <p>
+              Muskeln passen sich innerhalb weniger Wochen an — Sehnen, Knorpel und Bänder brauchen deutlich länger. Steigere deinen Wochenumfang deshalb schrittweise (als grobe Orientierung maximal ~10 % pro Woche) und plane jede vierte Woche als <strong>Entlastungswoche</strong> mit rund 20–30 % weniger Umfang ein.
+            </p>
+          </div>
+          <div class="cycle-bars" aria-label="Darstellung von drei Aufbauwochen gefolgt von einer Entlastungswoche">
+            <div class="cycle-col">
+              <div class="cycle-bar cycle-bar--w1 tnum">100 %</div>
+              <span class="cycle-label">Woche 1</span>
+            </div>
+            <div class="cycle-col">
+              <div class="cycle-bar cycle-bar--w2 tnum">108 %</div>
+              <span class="cycle-label">Woche 2</span>
+            </div>
+            <div class="cycle-col">
+              <div class="cycle-bar cycle-bar--w3 tnum">115 %</div>
+              <span class="cycle-label">Woche 3</span>
+            </div>
+            <div class="cycle-col">
+              <div class="cycle-bar cycle-bar--w4 tnum">80 %</div>
+              <span class="cycle-label">Entlastung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Laufgrundlagen -->
+    <section class="section section--pine" id="laufgrundlagen" aria-labelledby="grundlagen-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">02 · Laufgrundlagen &amp; Technik</span>
+            <h2 id="grundlagen-heading">Wie läuft man eigentlich am besten?</h2>
+          </div>
+          <p class="section-lead">
+            Es gibt nicht den einen perfekten Laufstil für alle — aber es gibt klare biomechanische Prinzipien, die das Laufen leichter, effizienter und schonender machen. Klicke die einzelnen Punkte an, um direkte Praxis-Hinweise zu erhalten.
+          </p>
+        </div>
+
+        <div class="technique-layout">
+          <div class="technique-media reveal">
+            <figure class="technique-photo">
+              <img
+                src="assets/images/running-technique.jpg"
+                alt="Läufer auf einer roten Tartanbahn mit aufrechter Haltung, entspannten Armen und sauberem Fußaufsatz"
+                width="1152"
+                height="896"
+                loading="lazy"
+              >
+            </figure>
+            <p class="technique-caption">
+              Gute Lauftechnik wirkt leise, rund und unverkrampft: aufrechter Oberkörper, aktiver Abdruck aus der Hüfte und kurze, federnde Schritte unter dem Körperschwerpunkt.
+            </p>
+          </div>
+
+          <div class="technique-list reveal" id="technique-accordion">
+            <!-- Item 1 -->
+            <div class="technique-item">
+              <button
+                class="technique-trigger"
+                type="button"
+                aria-expanded="true"
+                aria-controls="tech-panel-1"
+                id="tech-btn-1"
+              >
+                <span class="technique-trigger-left">
+                  <span class="technique-index">01</span>
+                  <span class="technique-title">Körperhaltung &amp; Blickführung</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-1" role="region" aria-labelledby="tech-btn-1">
+                <p>
+                  Laufe aufrecht und „groß“, als würde ein feiner Faden deinen Scheitel sanft nach oben ziehen. Die minimale Vorlage entsteht aus dem gesamten Körper ab den Sprunggelenken — nicht durch ein Einknicken in der Hüfte. Dein Blick geht entspannt 15 bis 20 Meter nach vorn.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Stolzes Brustbein, offene Hüfte, entspannter Kiefer.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Blick auf die Füße und „Sitzen“ in der Hüfte bei Müdigkeit.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="technique-item">
+              <button
+                class="technique-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tech-panel-2"
+                id="tech-btn-2"
+              >
+                <span class="technique-trigger-left">
+                  <span class="technique-index">02</span>
+                  <span class="technique-title">Fußaufsatz &amp; Schrittfrequenz</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-2" role="region" aria-labelledby="tech-btn-2" hidden>
+                <p>
+                  Wichtiger als die Frage „Vorfuß oder Ferse?“ ist <em>wo</em> dein Fuß landet: möglichst nahe unter deinem Körperschwerpunkt statt weit vor dem Knie. Eine etwas höhere, lockere Schrittfrequenz (häufig um 165–180 Schritte pro Minute als grobe Orientierung) verkürzt den Schritt automatisch und reduziert Bremskräfte.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Leise und federnd auftreten — als würdest du auf warmem Sand laufen.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Zu große Schritte („Overstriding“) mit gestrecktem Bein vor dem Körper.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="technique-item">
+              <button
+                class="technique-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tech-panel-3"
+                id="tech-btn-3"
+              >
+                <span class="technique-trigger-left">
+                  <span class="technique-index">03</span>
+                  <span class="technique-title">Armarbeit &amp; lockere Schultern</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-3" role="region" aria-labelledby="tech-btn-3" hidden>
+                <p>
+                  Deine Arme geben den Rhythmus vor und stabilisieren den Rumpf. Halte die Ellenbogen locker bei etwa 85–90 Grad und führe sie nach vorn und hinten — nicht quer vor der Brust. Die Hände bleiben entspannt geöffnet, als hieltest du jeweils einen Kartoffelchip zwischen Daumen und Zeigefinger.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Schultern alle 10 Minuten kurz bewusst fallen lassen und ausschütteln.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Hochgezogene Schultern und geballte Fäuste bei Anstrengung.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="technique-item">
+              <button
+                class="technique-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tech-panel-4"
+                id="tech-btn-4"
+              >
+                <span class="technique-trigger-left">
+                  <span class="technique-index">04</span>
+                  <span class="technique-title">Atmung &amp; das richtige Tempo-Gefühl</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-4" role="region" aria-labelledby="tech-btn-4" hidden>
+                <p>
+                  Atme tief und ruhig in den Bauch — durch Mund und Nase gemeinsam, sobald die Belastung steigt. Ein fester Zähl-Rhythmus ist kein Muss; entscheidend ist ein vollständiges Ausatmen. Für lockere Läufe bleibt der einfache Gesprächstest dein verlässlichster Kompass.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    3 Schritte ein, 3 Schritte aus bei ruhigem Tempo — ganz ohne Zwang.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Flache Brustatmung durch zu schnelles Starttempo in den ersten 5 Minuten.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="technique-item">
+              <button
+                class="technique-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tech-panel-5"
+                id="tech-btn-5"
+              >
+                <span class="technique-trigger-left">
+                  <span class="technique-index">05</span>
+                  <span class="technique-title">Abwechslung bei Untergrund &amp; Schuhen</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-5" role="region" aria-labelledby="tech-btn-5" hidden>
+                <p>
+                  Wechsle regelmäßig zwischen Asphalt, Parkwegen, Waldtrails und gelegentlich weichem Untergrund. Wenn du mehr als zweimal pro Woche läufst, lohnt sich ein zweites Paar Laufschuhe mit leicht unterschiedlicher Dämpfung — das variiert die Belastung für Fuß und Wade spürbar.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Bequemlichkeit beim ersten Anprobieren zählt mehr als jeder Schuhtrend.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Abgelaufene Schuhe (&gt; 600–800 km) oder radikale Umstellung von heute auf morgen.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Minute Warm-up & Lauf-ABC -->
+        <div class="abc-block reveal">
+          <div class="abc-header">
+            <h3>5 Minuten vor schnellen Läufen: Kleines Lauf-ABC</h3>
+            <p>Nach 10 Minuten lockerem Einlaufen bereiten diese drei Klassiker deine Muskulatur und Fußgelenke ideal auf saubereres Laufen vor.</p>
+          </div>
+          <div class="abc-grid">
+            <article class="abc-card">
+              <h4>Fußgelenksarbeit</h4>
+              <p>Kurze, schnelle Schritte mit aktivem Abrollen über den Vorfuß und sauberer Streckung im Sprunggelenk — der Oberkörper bleibt ruhig und aufrecht.</p>
+              <span class="abc-dose">2 × 25 Meter · locker zurückgehen</span>
+            </article>
+            <article class="abc-card">
+              <h4>Skippings &amp; Anfersen</h4>
+              <p>Knie aktiv nach vorn-oben anheben (Skippings) bzw. Fersen rhythmisch Richtung Gesäß ziehen — schult Frequenz, Hüftstreckung und Armkoordination.</p>
+              <span class="abc-dose">Je 2 × 25 Meter · hohe Qualität vor Tempo</span>
+            </article>
+            <article class="abc-card">
+              <h4>Steigerungsläufe</h4>
+              <p>Über 60–80 Meter fließend vom gemütlichen Trab bis in ein zügiges, kontrolliertes Tempo beschleunigen — nie im Vollsprint, immer technisch sauber.</p>
+              <span class="abc-dose">3–4 Wiederholungen · 1 Min. Gehpause</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pace & Trainingszonen-Rechner -->
+    <section class="section section--sand" id="pace-rechner" aria-labelledby="rechner-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">03 · Interaktives Tool</span>
+            <h2 id="rechner-heading">Pace- &amp; Trainingszonen-Rechner</h2>
+          </div>
+          <p class="section-lead">
+            Gib eine aktuelle Wettkampfzeit oder dein realistisches Ziel ein. Der Rechner zeigt dir deine durchschnittliche Pace und leitet praxisnahe Richtwerte für deine täglichen Trainingseinheiten ab.
+          </p>
+        </div>
+
+        <div class="calc-grid reveal">
+          <!-- Input Panel -->
+          <div class="calc-panel">
+            <span class="field-label">1. Referenz-Distanz wählen</span>
+            <div class="distance-pills" role="group" aria-label="Distanz auswählen">
+              <button class="pill-btn" type="button" id="dist-5" data-km="5" aria-pressed="false">
+                5 km <span>Einstieg / Tempo</span>
+              </button>
+              <button class="pill-btn" type="button" id="dist-10" data-km="10" aria-pressed="true">
+                10 km <span>Klassiker</span>
+              </button>
+              <button class="pill-btn" type="button" id="dist-21" data-km="21.0975" aria-pressed="false">
+                Halbmarathon <span>21,1 km</span>
+              </button>
+              <button class="pill-btn" type="button" id="dist-42" data-km="42.195" aria-pressed="false">
+                Marathon <span>42,2 km</span>
+              </button>
+            </div>
+
+            <span class="field-label">2. Zeit eingeben</span>
+            <div class="time-inputs">
+              <div class="time-field">
+                <label for="input-hours">Stunden</label>
+                <input id="input-hours" type="number" min="0" max="10" value="0" inputmode="numeric">
+              </div>
+              <div class="time-field">
+                <label for="input-minutes">Minuten</label>
+                <input id="input-minutes" type="number" min="0" max="59" value="55" inputmode="numeric">
+              </div>
+              <div class="time-field">
+                <label for="input-seconds">Sekunden</label>
+                <input id="input-seconds" type="number" min="0" max="59" value="0" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="calc-error" id="calc-error" role="alert" aria-live="polite"></div>
+
+            <div class="preset-row" aria-label="Beispielzeiten laden">
+              <span class="preset-label">Oder direkt ein Beispiel testen:</span>
+              <button class="preset-chip" type="button" data-preset-km="5" data-h="0" data-m="28" data-s="0">5 km · 28:00</button>
+              <button class="preset-chip" type="button" data-preset-km="10" data-h="0" data-m="55" data-s="0">10 km · 55:00</button>
+              <button class="preset-chip" type="button" data-preset-km="21.0975" data-h="2" data-m="0" data-s="0">HM · 2:00:00</button>
+              <button class="preset-chip" type="button" data-preset-km="42.195" data-h="4" data-m="15" data-s="0">Marathon · 4:15:00</button>
+            </div>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="calc-panel" aria-live="polite">
+            <div class="pace-headline">
+              <div>
+                <span class="pace-stat-label">Durchschnitts-Pace</span>
+                <span class="pace-stat-val tnum" id="out-pace">5:30 <small>min/km</small></span>
+              </div>
+              <div>
+                <span class="pace-stat-label">Geschwindigkeit</span>
+                <span class="pace-stat-val tnum" id="out-speed">10,9 <small>km/h</small></span>
+              </div>
+            </div>
+
+            <div class="zones-list" id="zones-list">
+              <!-- Populated by script.js -->
+            </div>
+
+            <p class="calc-footnote">
+              Hinweis: Die Bereiche dienen als alltagstaugliche Trainingsorientierung. Bei Wärme, Höhenmetern oder nach stressigen Tagen gilt immer dein Körpergefühl vor der Zahl auf der Uhr.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Angebote -->
+    <section class="section" id="angebote" aria-labelledby="angebote-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">04 · Begleitung &amp; Coaching</span>
+            <h2 id="angebote-heading">Wie wir zusammen trainieren können</h2>
+          </div>
+          <p class="section-lead">
+            Jede Läuferin bringt andere Voraussetzungen, Ziele und Zeitfenster mit. Diese Formate bilden den Rahmen — Details passen wir im Kennenlerngespräch individuell an.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+          <article class="offer-card reveal">
+            <span class="offer-kicker">Einzeltermin</span>
+            <h3>Lauf-Check &amp; Technik</h3>
+            <p>
+              Eine gemeinsame Einheit mit Blick auf deine Körperhaltung, Schrittökonomie und typische Ermüdungsmuster — inklusive klarer Übungen für den Alltag.
+            </p>
+            <ul class="offer-list">
+              <li>Praxisnahe Analyse deines Laufstils</li>
+              <li>2–3 konkrete Technik-Impulse statt Überforderung</li>
+              <li>Persönliche Lauf-ABC- &amp; Stabi-Routine</li>
+            </ul>
+            <a class="btn btn--ghost btn--sm" href="#kontakt">Unverbindlich anfragen</a>
+          </article>
+
+          <article class="offer-card reveal">
+            <span class="offer-kicker">1:1 Begleitung</span>
+            <h3>Individuelle Trainingsplanung</h3>
+            <p>
+              Ein lebendiger Trainingsplan, der zu deinem Beruf, deinem Alltag und deinem Ziel passt — vom ersten durchgelaufenen 5-km-Lauf bis zum Halbmarathon.
+            </p>
+            <ul class="offer-list">
+              <li>Strukturierter Wochenplan mit klaren Zonen</li>
+              <li>Regelmäßiges Feedback &amp; flexible Anpassung</li>
+              <li>Integration von Regeneration &amp; Entlastungswochen</li>
+            </ul>
+            <a class="btn btn--primary btn--sm" href="#kontakt">Kennenlerngespräch</a>
+          </article>
+
+          <article class="offer-card reveal">
+            <span class="offer-kicker">Gemeinsam laufen</span>
+            <h3>Einsteiger- &amp; Technik-Workshops</h3>
+            <p>
+              In kleinen Gruppen macht der Start doppelt so viel Freude: verständliche Trainingsgrundlagen direkt draußen in der Praxis umgesetzt.
+            </p>
+            <ul class="offer-list">
+              <li>Sanfter Einstieg ohne Leistungsdruck</li>
+              <li>Gemeinsames Warm-up &amp; Lauf-ABC</li>
+              <li>Raum für Fragen zu Schuhen, Atmung &amp; Motivation</li>
+            </ul>
+            <a class="btn btn--ghost btn--sm" href="#kontakt">Interesse melden</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Über mich -->
+    <section class="section section--sand" id="ueber-mich" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <figure class="about-photo-frame">
+            <img
+              src="assets/images/coach-portrait.jpg"
+              alt="Porträt der zertifizierten Lauftrainerin im Park nach einem Morgenlauf"
+              width="896"
+              height="1152"
+              loading="lazy"
+            >
+          </figure>
+        </div>
+
+        <div class="about-copy reveal">
+          <span class="eyebrow">05 · Über mich</span>
+          <h2 id="about-heading">Zertifizierte Lauftrainerin mit Freude an Bewegung</h2>
+
+          <blockquote class="about-quote">
+            „Gutes Lauftraining passt sich deinem Leben an — nicht umgekehrt. Wenn Struktur und Körpergefühl zusammenfinden, kommt der Fortschritt fast von selbst.“
+          </blockquote>
+
+          <p>
+            Laufen begleitet mich seit vielen Jahren — nicht als reines Kilometer-Sammeln, sondern als verlässlicher Ausgleich im Alltag und als wunderbare Möglichkeit, den eigenen Körper besser kennenzulernen. In meiner Ausbildung zur zertifizierten Lauftrainerin habe ich genau das vertieft, was mir im Training am wichtigsten ist: fundierte Trainingslehre verständlich und ohne Dogmen weiterzugeben.
+          </p>
+          <p>
+            Mir liegt besonders am Herzen, dass du langfristig schmerzfrei und mit Spaß läufst. Deshalb arbeiten wir weder mit starren Standard-Plänen aus der Schublade noch mit unnötigem Tempodruck, sondern mit einem Aufbau, der dich Schritt für Schritt sicher trägt.
+          </p>
+
+          <ul class="credentials-list" aria-label="Qualifikationen und Schwerpunkte">
+            <li>
+              <strong>Qualifikation</strong>
+              <span>Zertifizierte Lauftrainerin</span>
+            </li>
+            <li>
+              <strong>Schwerpunkte</strong>
+              <span>Trainingsaufbau, Lauftechnik &amp; Prävention</span>
+            </li>
+            <li>
+              <strong>Für wen?</strong>
+              <span>Einsteigerinnen, Wiedereinsteiger &amp; Hobbyläufer</span>
+            </li>
+            <li>
+              <strong>Training</strong>
+              <span>Persönlich draußen &amp; Online-Begleitung</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container--narrow">
+        <div class="section-header reveal">
+          <span class="eyebrow">06 · Häufige Fragen</span>
+          <h2 id="faq-heading">Was Läuferinnen am häufigsten wissen möchten</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>Wie oft pro Woche sollte ich als Anfängerin laufen?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Zwei bis drei kurze, lockere Einheiten pro Woche mit mindestens einem Ruhetag dazwischen sind ideal für den Einstieg. Gerade zu Beginn sind Lauf-Geh-Wechsel (z. B. 3 Minuten locker laufen, 1 Minute zügig gehen) kein Rückschritt, sondern der cleverste Weg, um Ausdauer und Gelenke gleichmäßig aufzubauen.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Brauche ich zwingend eine Laufuhr mit Pulsmessung?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Nein. Eine Uhr kann hilfreich sein, um Strecken und Entwicklung festzuhalten, aber Pulswerte vom Handgelenk schwanken oft durch Schlaf, Stress oder Wetter. Dein Atem- und Gesprächstest sowie eine einfache Anstrengungsskala (1–10) sind mindestens genauso wertvoll.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Was hilft gegen Seitenstechen oder schwere Beine?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Seitenstechen entsteht häufig durch zu schnelles Starttempo, flache Atmung oder eine schwere Mahlzeit kurz vor dem Lauf. Tempo drosseln, tief und ruhig ausatmen und 2 Stunden vorher nur leicht essen hilft meist schnell. Bei anhaltend schweren Beinen lohnt ein ehrlicher Blick auf Schlaf, Trinkmenge und ob eine Entlastungswoche fällig ist.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Wie finde ich die richtigen Laufschuhe?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Das wichtigste Kriterium ist ein unmittelbar bequemes Tragegefühl mit etwa einer Daumenbreite Platz vor den Zehen (Füße schwellen beim Laufen leicht an). Lass dich am besten nachmittags im Fachgeschäft beraten, probiere mehrere Modelle im kurzen Probelauf und lass dich nicht von reinen Marketing-Versprechen leiten.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Wie wichtig ist zusätzliches Kraft- und Stabilitätstraining?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Schon 15–20 Minuten pro Woche machen einen großen Unterschied. Kräftige Hüftstabilisatoren, Waden und eine stabile Körpermitte sorgen dafür, dass deine Lauftechnik auch auf den letzten Kilometern sauber bleibt — und reduzieren typische Beschwerden an Knie, Schienbein oder Achillessehne deutlich.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Kontakt -->
+    <section class="section section--sand" id="kontakt" aria-labelledby="kontakt-heading">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">07 · Kontakt</span>
+          <h2 id="kontakt-heading">Lust auf ein unverbindliches Kennenlernen?</h2>
+          <p class="section-lead">
+            Schreib mir gern kurz, wo du aktuell stehst und was du dir von deinem Lauftraining wünschst — egal ob erster 5-km-Lauf, Wiedereinstieg oder strukturierter Halbmarathon-Aufbau.
+          </p>
+
+          <div class="contact-meta">
+            <div class="contact-meta-item">
+              <span>Direkt per E-Mail</span>
+              <a href="mailto:hallo@beispiel-lauftraining.de">hallo@beispiel-lauftraining.de</a>
+            </div>
+            <div class="contact-meta-item">
+              <span>Training &amp; Austausch</span>
+              <p>Persönlich vor Ort &amp; flexibel online</p>
+            </div>
+            <div class="contact-meta-item">
+              <span>Antwortzeit</span>
+              <p>In der Regel innerhalb von 1–2 Werktagen</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Dein Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="z. B. Lena" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Deine E-Mail</label>
+              <input id="contact-email" name="email" type="email" placeholder="lena@beispiel.de" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-topic">Worum geht es?</label>
+            <select id="contact-topic" name="topic">
+              <option value="Kennenlerngespräch">Kennenlerngespräch</option>
+              <option value="Lauf-Check & Technik">Lauf-Check &amp; Technikanalyse</option>
+              <option value="Individuelle Trainingsplanung">Individuelle Trainingsplanung</option>
+              <option value="Laufgruppe / Workshop">Laufgruppe oder Workshop</option>
+              <option value="Sonstige Frage">Allgemeine Frage zum Lauftraining</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Kurz zu deinem aktuellen Stand &amp; Ziel</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="Wie oft läufst du aktuell und worauf hättest du Lust?"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+
+          <button class="btn btn--primary" type="submit" id="contact-submit">Nachricht vorbereiten</button>
+          <p class="form-note">
+            Hinweis für GitHub Pages: Diese Website ist rein statisch. Beim Absenden wird deine Nachricht geprüft und kann direkt in deinem E-Mail-Programm geöffnet werden — später lässt sich hier problemlos ein Formular-Dienst wie Formspree anbinden.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="6" />
+                <path d="M8 12h8" />
+              </svg>
+            </span>
+            <span>Lauftraining</span>
+          </a>
+          <p class="footer-tagline">
+            Fundiertes, alltagstaugliches Lauftraining — mit Struktur, sauberer Technik und Freude an jedem Kilometer.
+          </p>
+        </div>
+
+        <ul class="footer-links" aria-label="Footer-Navigation">
+          <li><a href="#trainingsaufbau">Trainingsaufbau</a></li>
+          <li><a href="#laufgrundlagen">Laufgrundlagen</a></li>
+          <li><a href="#pace-rechner">Pace-Rechner</a></li>
+          <li><a href="#angebote">Angebote</a></li>
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Lauftraining · Zertifizierte Lauftrainerin</span>
+        <div class="footer-legal">
+          <a href="#kontakt">Impressum (Platzhalter)</a>
+          <a href="#kontakt">Datenschutz (Platzhalter)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
