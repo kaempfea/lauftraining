@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wettkampf-Vorbereitung — Kapitel 07 · Lauftraining</title>
+  <meta
+    name="description"
+    content="Sicher an die Startlinie: Vorbereitung auf 5 km, 10 km und Halbmarathon mit Distanz-Leitfaden, Tapering-Zeitstrahl und interaktiver Race-Day-Checkliste."
+  >
+  <meta name="theme-color" content="#1A2D26">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231A2D26'/%3E%3Crect x='7' y='10' width='18' height='12' rx='6' fill='none' stroke='%23F7F5F0' stroke-width='2.2'/%3E%3Cpath d='M12 16h8' stroke='%23C75435' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Lauftraining Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="6" />
+            <path d="M8 12h8" />
+          </svg>
+        </span>
+        <span>Lauftraining</span>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Start</a></li>
+          <li><a class="nav-link" href="index.html#ueber-mich">Über mich</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-btn is-active" id="nav-dropdown-btn" type="button" aria-expanded="false" aria-controls="nav-dropdown-menu">
+              <span>Laufwissen</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="nav-dropdown-menu" hidden>
+              <li><a href="einstieg.html"><span class="nav-dropdown-num">01</span><span>Einstieg &amp; Ausrüstung</span><span class="nav-dropdown-sub">Schuhe, Puls vs. Gefühl &amp; Start-Checkliste</span></a></li>
+              <li><a href="laufgrundlagen.html"><span class="nav-dropdown-num">02</span><span>Laufgrundlagen &amp; Technik</span><span class="nav-dropdown-sub">Haltung, Schritt, Atmung &amp; Lauf-ABC</span></a></li>
+              <li><a href="trainingsaufbau.html"><span class="nav-dropdown-num">03</span><span>Trainingsaufbau</span><span class="nav-dropdown-sub">80/20-Regel, Beispielwochen &amp; 3+1</span></a></li>
+              <li><a href="pace-rechner.html"><span class="nav-dropdown-num">04</span><span>Pace-Rechner</span><span class="nav-dropdown-sub">Persönliche Trainingszonen berechnen</span></a></li>
+              <li><a href="kraft-praevention.html"><span class="nav-dropdown-num">05</span><span>Kraft &amp; Prävention</span><span class="nav-dropdown-sub">Stabi-Routine &amp; verletzungsfrei laufen</span></a></li>
+              <li><a href="ernaehrung-regeneration.html"><span class="nav-dropdown-num">06</span><span>Ernährung &amp; Regeneration</span><span class="nav-dropdown-sub">Energie, Schlaf &amp; Entlastung</span></a></li>
+              <li><a href="wettkampf.html" aria-current="page"><span class="nav-dropdown-num">07</span><span>Wettkampf-Vorbereitung</span><span class="nav-dropdown-sub">5 km, 10 km &amp; Halbmarathon</span></a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="index.html#angebote">Angebote</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="index.html#kontakt">Kontakt</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menü öffnen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="index.html">Start</a>
+    <a href="index.html#ueber-mich">Über mich</a>
+    <span class="mobile-drawer-label">Laufwissen · 7 Kapitel</span>
+    <div class="mobile-sublinks">
+      <a href="einstieg.html"><span>01</span> Einstieg &amp; Ausrüstung</a>
+      <a href="laufgrundlagen.html"><span>02</span> Laufgrundlagen &amp; Technik</a>
+      <a href="trainingsaufbau.html"><span>03</span> Trainingsaufbau</a>
+      <a href="pace-rechner.html"><span>04</span> Pace-Rechner</a>
+      <a href="kraft-praevention.html"><span>05</span> Kraft &amp; Prävention</a>
+      <a href="ernaehrung-regeneration.html"><span>06</span> Ernährung &amp; Regeneration</a>
+      <a href="wettkampf.html" aria-current="page"><span>07</span> Wettkampf-Vorbereitung</a>
+    </div>
+    <a href="index.html#angebote">Angebote</a>
+    <a href="index.html#faq">Häufige Fragen</a>
+    <a class="btn btn--primary" href="index.html#kontakt">Erstgespräch anfragen</a>
+  </div>
+
+  <main id="hauptinhalt">
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--pine">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+          <a href="index.html">Start</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#laufwissen">Laufwissen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Kapitel 07</span>
+        </nav>
+        <div class="page-hero-inner">
+          <span class="eyebrow">Kapitel 07 · Ziel &amp; Startlinie</span>
+          <h1>Wettkampf-Vorbereitung: 5 km, 10 km &amp; Halbmarathon</h1>
+          <p class="page-hero-lead">
+            Ein Lauf-Event gibt deinem Training ein klares Ziel und eine unvergessliche Atmosphäre. Mit realistischer Vorlaufzeit, klugem Tapering und einem ruhigen Pacing-Plan kommst du mit einem Lächeln ins Ziel.
+          </p>
+          <div class="page-hero-meta">
+            <span><strong>Goldene Regel:</strong> Am Wettkampftag nichts Neues testen</span>
+            <span><strong>Interaktiv:</strong> Distanz-Guide &amp; Race-Day-Checkliste</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Distance Guide -->
+    <section class="section" aria-labelledby="distanz-heading">
+      <div class="container">
+        <div class="planner-box reveal">
+          <div class="planner-header">
+            <div>
+              <h2 id="distanz-heading" style="font-size:clamp(1.6rem,2.5vw,2.15rem);">Deine Distanz im Überblick</h2>
+              <p>Wähle dein Ziel-Event für konkrete Eckdaten zu Vorlaufzeit, Schlüsseleinheit, Tapering und Renntaktik.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Wettkampfdistanz wählen">
+              <button class="seg-btn" id="race-tab-5k" type="button" role="tab" aria-selected="true" data-race="5k">5 km</button>
+              <button class="seg-btn" id="race-tab-10k" type="button" role="tab" aria-selected="false" data-race="10k">10 km</button>
+              <button class="seg-btn" id="race-tab-hm" type="button" role="tab" aria-selected="false" data-race="hm">Halbmarathon</button>
+            </div>
+          </div>
+
+          <div id="race-guide-panel" role="tabpanel" aria-labelledby="race-tab-5k">
+            <h3>5-km-Wettkampf — Der ideale Einstieg &amp; Tempocheck</h3>
+            <div class="split-cards" style="margin-top:1.25rem;">
+              <div>
+                <ul class="editorial-list">
+                  <li><strong>Vorlaufzeit:</strong> 6–8 Wochen Vorbereitung (ab ca. 20 Min. durchlaufen)</li>
+                  <li><strong>Ausdauer-Basis:</strong> Längster Lauf: 7–8 km im lockeren Tempo</li>
+                  <li><strong>Qualitätsreiz:</strong> Schlüsseleinheit: Fahrtspiel oder 6×2 Min. zügig mit 2 Min. Trabpause</li>
+                </ul>
+              </div>
+              <div>
+                <ul class="editorial-list">
+                  <li><strong>Letzte Tage:</strong> Tapering: 5–7 Tage vorher Umfang leicht reduzieren, 2 Tage vorher 20 Min. locker + 3 Steigerungen.</li>
+                  <li><strong>Renn-Strategie:</strong> Pacing-Tipp: Den ersten Kilometer bewusst 5–10 Sekunden langsamer angehen als gefühlt möglich — ab km 3 darfst du Tempo aufnehmen.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tapering Timeline -->
+    <section class="section section--sand" aria-labelledby="tapering-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Die letzten 10 Tage</span>
+            <h2 id="tapering-heading">Tapering: Frisch an die Startlinie kommen</h2>
+          </div>
+          <p class="section-lead">
+            In der letzten Woche gewinnst du keine neue Ausdauer mehr — aber du kannst Frische gewinnen (oder verspielen). Weniger Kilometer, gewohnte Routine, mehr Ruhe.
+          </p>
+        </div>
+
+        <div class="timeline-list reveal">
+          <div class="timeline-row">
+            <span class="timeline-time">10–7 Tage vorher</span>
+            <div class="timeline-body">
+              <h3>Letzter längerer Reiz</h3>
+              <p>Der letzte wirklich lange Lauf liegt (beim Halbmarathon) bereits hinter dir. Ab jetzt sinkt dein Wochenumfang schrittweise um 25–40 %.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-time">3–2 Tage vorher</span>
+            <div class="timeline-body">
+              <h3>Kurzer Aktivierungslauf &amp; Schlaf</h3>
+              <p>20–25 Minuten ganz locker mit 3–4 kurzen Steigerungsläufen halten die Beine spritzig. Die wichtigste Schlafnacht ist übrigens die <em>vorletzte</em> Nacht — bleib entspannt, falls du vor dem Start aufgeregt bist.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-time">Abend vorher</span>
+            <div class="timeline-body">
+              <h3>Alles bereitlegen &amp; gewohnt essen</h3>
+              <p>Startnummer anbringen, Outfit, Schuhe, Uhr und ggf. Verpflegung komplett bereitlegen. Iss leicht verdaulich und kohlenhydratreich — keine Experimente mit neuen Restaurants oder sehr scharfem Essen.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-time">Wettkampfmorgen</span>
+            <div class="timeline-body">
+              <h3>Frühstück, Ankommen &amp; kontrolliert starten</h3>
+              <p>2–3 Stunden vor dem Start dein gewohntes leichtes Frühstück, rechtzeitig im Startbereich sein und die ersten 1–2 Kilometer nicht von der Euphorie mitreißen lassen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Race-Day Checklist -->
+    <section class="section" aria-labelledby="race-check-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Race-Day-Checkliste</span>
+            <h2 id="race-check-heading">Alles dabei für einen entspannten Start</h2>
+          </div>
+          <p class="section-lead">
+            Hake am Abend vor dem Wettkampf Schritt für Schritt ab — so sparst du morgens Nerven und Energie für die Strecke.
+          </p>
+        </div>
+
+        <div class="checklist-box reveal" data-checklist>
+          <div class="checklist-head">
+            <div>
+              <h3>Wettkampf-Packliste</h3>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);margin-top:0.25rem;">Abhakbar für deinen nächsten 5-km-, 10-km- oder Halbmarathon-Start.</p>
+            </div>
+            <span class="checklist-counter" data-checklist-counter>0 / 8 abgehakt</span>
+          </div>
+
+          <div class="checklist-items">
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-1">
+              <span>
+                <span class="checklist-title">Eingelaufene Laufschuhe &amp; getestete Socken</span>
+                <span class="checklist-desc">Keine brandneuen Schuhe oder Socken am Wettkampftag.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-2">
+              <span>
+                <span class="checklist-title">Startnummer, Sicherheitsnadeln / Startnummernband</span>
+                <span class="checklist-desc">Bereits am Abend vorher befestigt (plus ggf. Zeitmess-Chip).</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-3">
+              <span>
+                <span class="checklist-title">Wetterangepasstes Lauf-Outfit (+10-°C-Regel)</span>
+                <span class="checklist-desc">Plus warme Wechselkleidung für die Zeit nach dem Zieleinlauf.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-4">
+              <span>
+                <span class="checklist-title">Laufuhr geladen (falls genutzt)</span>
+                <span class="checklist-desc">Geplante Ziel-Pace grob im Kopf — im Zweifel nach Gefühl laufen.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-5">
+              <span>
+                <span class="checklist-title">Getestete Verpflegung (ab Halbmarathon)</span>
+                <span class="checklist-desc">Eigene Gels/Riegel nur, wenn sie im langen Lauf gut vertragen wurden.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-6">
+              <span>
+                <span class="checklist-title">Kleine Flasche Wasser &amp; Snack für vor/nach dem Lauf</span>
+                <span class="checklist-desc">Bis ca. 30 Min. vor dem Start in kleinen Schlucken trinken.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-7">
+              <span>
+                <span class="checklist-title">Sonnenschutz / Anti-Reibungs-Balm / Pflaster</span>
+                <span class="checklist-desc">Kleine Details verhindern unangenehme Überraschungen auf der Strecke.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" id="race-check-8">
+              <span>
+                <span class="checklist-title">Puffer für Anreise &amp; Kleiderbeutel-Abgabe</span>
+                <span class="checklist-desc">Mindestens 45–60 Minuten vor dem Startschuss vor Ort sein.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="callout-band reveal" style="margin-top:2.5rem;">
+          <div>
+            <h3>Du planst einen konkreten Wettkampf?</h3>
+            <p>
+              Wenn du dir einen individuellen Trainingsplan mit persönlicher Begleitung für deinen nächsten 5-km-, 10-km- oder Halbmarathon-Start wünschst, meld dich gern für ein unverbindliches Erstgespräch.
+            </p>
+          </div>
+          <a class="btn btn--accent" href="index.html#kontakt">Erstgespräch anfragen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Pager -->
+    <nav class="chapter-pager-section" aria-label="Kapitelnavigation">
+      <div class="container chapter-pager">
+        <a class="pager-link" href="ernaehrung-regeneration.html">
+          <span class="pager-dir">&larr; Vorheriges Kapitel</span>
+          <span class="pager-title">06 · Ernährung &amp; Regeneration</span>
+        </a>
+        <a class="pager-link pager-link--next" href="index.html#angebote">
+          <span class="pager-dir">Nächster Schritt &rarr;</span>
+          <span class="pager-title">Coaching-Angebote &amp; Kontakt</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="6" />
+                <path d="M8 12h8" />
+              </svg>
+            </span>
+            <span>Lauftraining</span>
+          </a>
+          <p class="footer-tagline">Fundiertes, alltagstaugliches Lauftraining — mit Struktur, sauberer Technik und Freude an jedem Kilometer.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer-Navigation">
+          <li><a href="einstieg.html">Einstieg</a></li>
+          <li><a href="laufgrundlagen.html">Laufgrundlagen</a></li>
+          <li><a href="trainingsaufbau.html">Trainingsaufbau</a></li>
+          <li><a href="pace-rechner.html">Pace-Rechner</a></li>
+          <li><a href="kraft-praevention.html">Kraft &amp; Prävention</a></li>
+          <li><a href="ernaehrung-regeneration.html">Ernährung &amp; Regeneration</a></li>
+          <li><a href="wettkampf.html">Wettkampf</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Lauftraining · Zertifizierte Lauftrainerin</span>
+        <div class="footer-legal">
+          <a href="index.html#kontakt">Impressum (Platzhalter)</a>
+          <a href="index.html#kontakt">Datenschutz (Platzhalter)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

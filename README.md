@@ -1,29 +1,25 @@
-# Lauftraining — Website für Laufcoaching & Trainingsgrundlagen
+# Lauftraining — Website für Laufcoaching & Laufwissen
 
-Statisches Website-Grundgerüst (reines HTML, CSS und JavaScript — ohne Build-Schritt) für den Auftritt als zertifizierte Lauftrainerin, direkt bereit für **GitHub Pages**.
+Statische Multi-Page-Website (reines HTML, CSS und JavaScript — ohne Build-Schritt) für den Auftritt als zertifizierte Lauftrainerin, veröffentlicht über **GitHub Pages**:
 
-## Enthaltene Sektionen
+**Live-Website:** https://kaempfea.github.io/lauftraining/
 
-- **Hero & Schnelleinstieg**: Klare Positionierung, Kernprinzipien (`80/20`, `3+1`) und direkte Sprungmarken
-- **Trainingsaufbau (`#trainingsaufbau`)**: 80/20-Prinzip, die 4 Bausteine einer Laufwoche, interaktiver Wochenplan-Umschalter (*Einsteiger*, *Fortgeschritten*, *Halbmarathon*) und 3+1-Steigerungsrhythmus
-- **Laufgrundlagen (`#laufgrundlagen`)**: Interaktiver Technik-Leitfaden (Körperhaltung, Fußaufsatz & Schrittfrequenz, Armarbeit, Atmung, Schuhe/Untergrund) sowie 5-Minuten-Lauf-ABC
-- **Pace- & Trainingszonen-Rechner (`#pace-rechner`)**: Berechnet aus Distanz und Ziel-/Referenzzeit die Durchschnitts-Pace, Geschwindigkeit und 5 Trainingsbereiche
-- **Angebote (`#angebote`)**: Starter-Struktur für Lauf-Check, 1:1-Trainingsplanung und Laufkurse/Workshops
-- **Über mich (`#ueber-mich`)**: Persönlicher Vorstellungsbereich mit Zitat, Porträt und Qualifikationen
-- **Häufige Fragen (`#faq`)**: Aufklappbare Antworten auf typische Fragen von Einsteigerinnen und Hobbyläufern
-- **Kontakt (`#kontakt`)**: Kontaktbereich mit statischem Formular (Client-Validierung & `mailto:`-Vorbereitung)
+## Seitenstruktur
 
-## Mit GitHub Pages veröffentlichen
+### Startseite
+- **`index.html`** — Hero, **Über mich** (direkt an Position 2), 7-Kapitel-Übersicht (*Laufwissen*), Coaching-Angebote, FAQ und Kontakt
 
-1. Änderungen auf `main` committen und pushen.
-2. Im GitHub-Repository unter **Settings → Pages** öffnen.
-3. Bei **Build and deployment → Source** die Option **Deploy from a branch** wählen.
-4. Als Branch **`main`** und Ordner **`/ (root)`** auswählen und auf **Save** klicken.
-5. Nach 1–2 Minuten ist die Website unter `https://kaempfea.github.io/lauftraining/` erreichbar.
+### Laufwissen (7 Unterseiten)
+1. **`einstieg.html`** — Einstieg ins Laufen & Ausrüstung (Schuhe, +10-°C-Kleidungsregel, Puls vs. Körpergefühl, interaktive Start-Checkliste)
+2. **`laufgrundlagen.html`** — Laufgrundlagen & Technik (Körperhaltung, Fußaufsatz, Armarbeit, Atmung, Untergrund & 5-Minuten-Lauf-ABC)
+3. **`trainingsaufbau.html`** — Trainingsaufbau (80/20-Prinzip, 4 Bausteine, interaktive Beispielwochen 3×/4×/5×, 3+1-Steigerung)
+4. **`pace-rechner.html`** — Interaktiver Pace- & Trainingszonen-Rechner
+5. **`kraft-praevention.html`** — Kraft, Mobilität & Verletzungsprävention (15-Minuten-Routine, Mobilität, Lauf-Ampel)
+6. **`ernaehrung-regeneration.html`** — Ernährung & Regeneration (Timing rund um den Lauf, 4 Regenerations-Säulen)
+7. **`wettkampf.html`** — Wettkampf-Vorbereitung für 5 km, 10 km & Halbmarathon (Distanz-Umschalter, Tapering-Zeitstrahl, interaktive Race-Day-Checkliste)
 
-## Später einfach personalisieren
-
-- **Eigenes Foto & Laufbilder**: Bilder unter `assets/images/` (`hero-runner.jpg`, `running-technique.jpg`, `coach-portrait.jpg`) gegen eigene Fotos austauschen.
-- **Name, Bio & Qualifikationen**: Im Abschnitt `#ueber-mich` in `index.html` anpassen.
-- **E-Mail-Adresse & Formular**: `hallo@beispiel-lauftraining.de` in `index.html` und `script.js` ersetzen (oder später z. B. Formspree anbinden).
-- **Impressum & Datenschutz**: Vor öffentlicher Bewerbung entsprechende Unterseiten ergänzen und im Footer verlinken.
+## Gemeinsame Dateien
+- `styles.css` – Zentrales Editorial-Designsystem & Responsive-Layout
+- `script.js` – Dropdown-Navigation, mobiles Menü, Wochenplan- & Wettkampf-Umschalter, Pace-Rechner, Technik-Akkordeon, interaktive Checklisten & Formular-Validierung
+- `assets/images/` – Fotos (`hero-runner.jpg`, `running-technique.jpg`, `coach-portrait.jpg`)
+- `.nojekyll` – Direkte Auslieferung auf GitHub Pages ohne Jekyll-Build

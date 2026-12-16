@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Lauftraining — Interactive Behaviors (Vanilla JS)
+   Lauftraining — Interactive Behaviors (Vanilla JS, Multi-Page Ready)
    ========================================================================== */
 
 (function () {
@@ -14,7 +14,44 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Mobile Navigation Drawer
+     2. Desktop Navigation Dropdown ("Laufwissen")
+     ------------------------------------------------------------------------ */
+  const dropdownBtn = document.getElementById('nav-dropdown-btn');
+  const dropdownMenu = document.getElementById('nav-dropdown-menu');
+
+  function setDropdownOpen(isOpen) {
+    if (!dropdownBtn || !dropdownMenu) return;
+    dropdownBtn.setAttribute('aria-expanded', String(isOpen));
+    dropdownMenu.hidden = !isOpen;
+  }
+
+  if (dropdownBtn && dropdownMenu) {
+    dropdownBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const expanded = dropdownBtn.getAttribute('aria-expanded') === 'true';
+      setDropdownOpen(!expanded);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (
+        !dropdownMenu.hidden &&
+        !dropdownMenu.contains(event.target) &&
+        !dropdownBtn.contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !dropdownMenu.hidden) {
+        setDropdownOpen(false);
+        dropdownBtn.focus();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
@@ -47,14 +84,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Active Section Highlighting in Header Nav
+     4. Active Section Highlighting in Header Nav (for in-page hash links)
      ------------------------------------------------------------------------ */
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const observedSections = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href');
-      return id && id.startsWith('#') ? document.querySelector(id) : null;
-    })
+  const hashNavLinks = navLinks.filter((link) => {
+    const href = link.getAttribute('href') || '';
+    return href.startsWith('#') && href.length > 1;
+  });
+
+  const observedSections = hashNavLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && observedSections.length > 0) {
@@ -63,7 +102,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const activeHref = `#${entry.target.id}`;
-            navLinks.forEach((link) => {
+            hashNavLinks.forEach((link) => {
               link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
             });
           }
@@ -76,7 +115,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Subtle Scroll Reveal
+     5. Subtle Scroll Reveal
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length > 0) {
@@ -89,7 +128,7 @@
           }
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
@@ -98,7 +137,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Sample Training Week Switcher
+     6. Sample Training Week Switcher (trainingsaufbau.html)
      ------------------------------------------------------------------------ */
   const WEEK_PLANS = {
     einsteiger: {
@@ -133,7 +172,7 @@
       days: [
         { day: 'Mo', rest: true, tag: 'Kraft', tagClass: 'zone-tag--recover', title: 'Regeneration & Stabi', detail: 'Laufpause + 20 Min. Rumpf-, Fuß- & Hüftkräftigung.' },
         { day: 'Di', tag: 'Grundlage', tagClass: 'zone-tag--easy', title: 'Dauerlauf + ABC', detail: '50 Min. locker + 10 Min. Lauf-ABC und 4 Steigerungen.' },
-        { day: 'Mi', tag: 'Qualität', tagClass: 'zone-tag--tempo', title: 'Schwellentempo', detail: 'Einlaufen, 3×10 Min. im kontrollierten Schwellentempo, Auslaufen.' },
+        { day: 'Mi', tag: 'Qualität', tagClass: 'zone-tag--tempo', title: 'Schwellenlauf', detail: 'Einlaufen, 3×10 Min. im kontrollierten Schwellentempo, Auslaufen.' },
         { day: 'Do', tag: 'Regeneration', tagClass: 'zone-tag--easy', title: 'Erholungslauf', detail: '35–40 Min. sehr ruhig — Puls und Atmung tief halten.' },
         { day: 'Fr', rest: true, title: 'Ruhetag', detail: 'Schlaf, Ernährung und bewusste Erholung priorisieren.' },
         { day: 'Sa', tag: 'Grundlage', tagClass: 'zone-tag--easy', title: 'Ruhiger Dauerlauf', detail: '45–50 Min. lockeres Tempo zur Vorbereitung auf Sonntag.' },
@@ -181,7 +220,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Laufgrundlagen Interactive Accordion
+     7. Laufgrundlagen Interactive Accordion (laufgrundlagen.html)
      ------------------------------------------------------------------------ */
   const techTriggers = Array.from(document.querySelectorAll('.technique-trigger'));
   techTriggers.forEach((trigger) => {
@@ -190,7 +229,6 @@
       const panelId = trigger.getAttribute('aria-controls');
       const panel = panelId ? document.getElementById(panelId) : null;
 
-      // Close other items for a calm, focused editorial reading flow
       techTriggers.forEach((other) => {
         if (other !== trigger) {
           other.setAttribute('aria-expanded', 'false');
@@ -207,7 +245,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Pace & Training Zones Calculator
+     8. Pace & Training Zones Calculator (pace-rechner.html)
      ------------------------------------------------------------------------ */
   const distButtons = Array.from(document.querySelectorAll('.pill-btn[data-km]'));
   const hoursInput = document.getElementById('input-hours');
@@ -258,7 +296,6 @@
     outPace.innerHTML = `${formatPace(paceSecPerKm)} <small>min/km</small>`;
     outSpeed.innerHTML = `${speedKmh} <small>km/h</small>`;
 
-    // Normalize any chosen race distance to an equivalent 10 km baseline via Riegel (1.06)
     const eq10kTotalSec = totalSeconds * Math.pow(10 / selectedKm, 1.06);
     const eq10kPace = eq10kTotalSec / 10;
 
@@ -336,11 +373,97 @@
     });
   });
 
-  // Initial calculation on load
   updateCalculator();
 
   /* ------------------------------------------------------------------------
-     8. Contact Form (Static-Site Friendly Validation + mailto helper)
+     9. Interactive Checklists (einstieg.html & wettkampf.html)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('[data-checklist]').forEach((box) => {
+    const checkboxes = Array.from(box.querySelectorAll('input[type="checkbox"]'));
+    const counter = box.querySelector('[data-checklist-counter]');
+
+    function updateChecklist() {
+      let checked = 0;
+      checkboxes.forEach((cb) => {
+        const label = cb.closest('.checklist-item');
+        if (cb.checked) checked += 1;
+        if (label) label.classList.toggle('is-checked', cb.checked);
+      });
+      if (counter) {
+        counter.textContent = `${checked} / ${checkboxes.length} abgehakt`;
+      }
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateChecklist));
+    updateChecklist();
+  });
+
+  /* ------------------------------------------------------------------------
+     10. Race Distance Switcher (wettkampf.html)
+     ------------------------------------------------------------------------ */
+  const RACE_GUIDES = {
+    '5k': {
+      title: '5-km-Wettkampf — Der ideale Einstieg & Tempocheck',
+      duration: '6–8 Wochen Vorbereitung (ab ca. 20 Min. durchlaufen)',
+      longRun: 'Längster Lauf: 7–8 km im lockeren Tempo',
+      keySession: 'Schlüsseleinheit: Fahrtspiel oder 6×2 Min. zügig mit 2 Min. Trabpause',
+      taper: 'Tapering: 5–7 Tage vorher Umfang leicht reduzieren, 2 Tage vorher 20 Min. locker + 3 Steigerungen.',
+      pacing: 'Pacing-Tipp: Den ersten Kilometer bewusst 5–10 Sekunden langsamer angehen als gefühlt möglich — ab km 3 darfst du Tempo aufnehmen.',
+    },
+    '10k': {
+      title: '10-km-Wettkampf — Balance aus Ausdauer und Rhythmus',
+      duration: '8–10 Wochen Vorbereitung (ab 3×/Woche regelmäßig laufen)',
+      longRun: 'Längster Lauf: 12–14 km entspannt im Grundlagenbereich',
+      keySession: 'Schlüsseleinheit: 3×8–10 Min. im zügigen Schwellentempo mit 3 Min. Trabpause',
+      taper: 'Tapering: Letzte 7–10 Tage ca. 30 % weniger Kilometer, kurze spritzige Reize beibehalten.',
+      pacing: 'Pacing-Tipp: Gleichmäßige Splits sind Gold wert — Kilometer 1–3 kontrolliert, 4–7 im Rhythmus, 8–10 mutig ins Ziel.',
+    },
+    hm: {
+      title: 'Halbmarathon (21,1 km) — Geduld, Konstanz & Energie',
+      duration: '12–16 Wochen Vorbereitung (ab ca. 10 km sicherer Basis)',
+      longRun: 'Längster Lauf: 18–20 km etwa 2–3 Wochen vor dem Start',
+      keySession: 'Schlüsseleinheit: Langer Lauf + einzelne Abschnitte im geplanten Halbmarathon-Tempo',
+      taper: 'Tapering: Letzte 14 Tage Umfang um 25–40 % reduzieren, Schlaf & Kohlenhydrate priorisieren.',
+      pacing: 'Pacing-Tipp: Die ersten 10 km sollten sich „fast zu leicht“ anfühlen — das Rennen beginnt gedanklich erst ab Kilometer 15. Verpflegung ab km 5 regelmäßig nutzen!',
+    },
+  };
+
+  const raceTabBtns = Array.from(document.querySelectorAll('.seg-btn[data-race]'));
+  const racePanel = document.getElementById('race-guide-panel');
+
+  function renderRaceGuide(key, triggerId) {
+    const data = RACE_GUIDES[key];
+    if (!data || !racePanel) return;
+    racePanel.setAttribute('aria-labelledby', triggerId);
+    racePanel.innerHTML = `
+      <h3>${data.title}</h3>
+      <div class="split-cards" style="margin-top:1.25rem;">
+        <div>
+          <ul class="editorial-list">
+            <li><strong>Vorlaufzeit:</strong> ${data.duration}</li>
+            <li><strong>Ausdauer-Basis:</strong> ${data.longRun}</li>
+            <li><strong>Qualitätsreiz:</strong> ${data.keySession}</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="editorial-list">
+            <li><strong>Letzte Tage:</strong> ${data.taper}</li>
+            <li><strong>Renn-Strategie:</strong> ${data.pacing}</li>
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  raceTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      raceTabBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      renderRaceGuide(btn.dataset.race, btn.id);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     11. Contact Form (index.html)
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');

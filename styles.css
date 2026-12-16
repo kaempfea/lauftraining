@@ -875,10 +875,12 @@ p:last-child {
 
 .day-title {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink-primary);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .day-detail {
@@ -1827,6 +1829,612 @@ p:last-child {
 }
 
 /* ==========================================================================
+   Multi-Page Navigation: Dropdown & Mobile Sub-Navigation
+   ========================================================================== */
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn.is-active,
+.nav-dropdown-btn[aria-expanded='true'] {
+  color: var(--ink-primary);
+}
+
+.nav-dropdown-btn svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.nav-dropdown-btn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  left: -1rem;
+  width: 310px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-photo);
+  padding: 0.55rem;
+  list-style: none;
+  margin: 0;
+  z-index: 150;
+}
+
+.nav-dropdown-menu[hidden] {
+  display: none;
+}
+
+.nav-dropdown-menu li a {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.nav-dropdown-menu li a:hover,
+.nav-dropdown-menu li a[aria-current='page'] {
+  background-color: var(--bg-sand);
+  color: var(--bg-pine);
+}
+
+.nav-dropdown-menu li a[aria-current='page'] {
+  font-weight: 600;
+}
+
+.nav-dropdown-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-track);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-dropdown-sub {
+  grid-column: 2;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.mobile-drawer {
+  overflow-y: auto;
+}
+
+.mobile-drawer-label {
+  margin-top: 1.15rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-track);
+}
+
+.mobile-sublinks {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.mobile-drawer .mobile-sublinks a {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  padding: 0.62rem 0;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.mobile-drawer .mobile-sublinks a[aria-current='page'] {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Startseite: Laufwissen 7-Chapter Hub
+   ========================================================================== */
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.chapter-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.75rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out);
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--border-medium);
+}
+
+.chapter-card--capstone {
+  grid-column: 1 / -1;
+  background-color: var(--bg-pine);
+  color: var(--ink-inverse);
+  border-color: var(--border-inverse);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+}
+
+.chapter-card--capstone h3 {
+  color: var(--ink-inverse);
+}
+
+.chapter-card--capstone p {
+  color: var(--ink-inverse-secondary);
+}
+
+.chapter-card--capstone .chapter-num {
+  color: hsl(14, 68%, 68%);
+}
+
+.chapter-card--capstone .chapter-link {
+  color: var(--ink-inverse);
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.chapter-card--capstone .chapter-tag {
+  background-color: var(--bg-pine-soft);
+  color: var(--ink-inverse-secondary);
+  border: 1px solid var(--border-inverse);
+}
+
+.chapter-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chapter-num {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-track);
+}
+
+.chapter-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-sand);
+  color: var(--ink-secondary);
+}
+
+.chapter-card p {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.62;
+  margin: 0;
+}
+
+.chapter-link {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bg-pine);
+  transition: gap var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.chapter-card:hover .chapter-link {
+  gap: 0.7rem;
+  color: var(--accent-track);
+}
+
+.chapter-card--capstone:hover .chapter-link {
+  color: hsl(14, 68%, 68%);
+}
+
+/* ==========================================================================
+   Subpages: Editorial Page Hero & Breadcrumbs
+   ========================================================================== */
+
+.page-hero {
+  padding-top: clamp(2.25rem, 4.5vw, 3.75rem);
+  padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-sand);
+}
+
+.page-hero--pine {
+  background-color: var(--bg-pine);
+  color: var(--ink-inverse);
+  border-bottom: 1px solid var(--border-inverse);
+  background-image: radial-gradient(
+    ellipse 70% 60% at 88% 12%,
+    hsla(152, 26%, 24%, 0.55),
+    transparent 70%
+  );
+}
+
+.page-hero--pine h1 {
+  color: var(--ink-inverse);
+}
+
+.page-hero--pine .page-hero-lead {
+  color: var(--ink-inverse-secondary);
+}
+
+.page-hero--pine .breadcrumb {
+  color: var(--ink-inverse-muted);
+}
+
+.page-hero--pine .breadcrumb a:hover {
+  color: var(--ink-inverse);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 1.4rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-track);
+}
+
+.page-hero-inner {
+  max-width: 780px;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+}
+
+.page-hero-lead {
+  font-size: clamp(1.04rem, 1.3vw, 1.16rem);
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  margin-top: 1.15rem;
+  max-width: 60ch;
+}
+
+.page-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.page-hero--pine .page-hero-meta {
+  border-top-color: var(--border-inverse);
+  color: var(--ink-inverse-muted);
+}
+
+.page-hero-meta strong {
+  color: var(--ink-primary);
+}
+
+.page-hero--pine .page-hero-meta strong {
+  color: var(--ink-inverse);
+}
+
+/* ==========================================================================
+   Subpage Content Components: Checklists, Split Grids, Routines & Timelines
+   ========================================================================== */
+
+.split-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.info-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 2.8vw, 2.1rem);
+  box-shadow: var(--shadow-card);
+}
+
+.info-card h3 {
+  margin-bottom: 0.75rem;
+}
+
+.info-card p {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  line-height: 1.66;
+}
+
+.editorial-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
+
+.editorial-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  line-height: 1.58;
+}
+
+.editorial-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-track);
+}
+
+.editorial-list strong {
+  color: var(--ink-primary);
+}
+
+/* Interactive Checklists */
+
+.checklist-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-card);
+}
+
+.checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.checklist-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-sage-soft);
+  color: var(--bg-pine);
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.5rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.checklist-item:hover {
+  border-color: var(--border-medium);
+}
+
+.checklist-item input[type='checkbox'] {
+  margin-top: 0.22rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--bg-pine);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checklist-item.is-checked {
+  background-color: var(--accent-sage-soft);
+  border-color: hsla(148, 26%, 35%, 0.28);
+}
+
+.checklist-item.is-checked .checklist-title {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.checklist-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: var(--ink-primary);
+}
+
+.checklist-desc {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin-top: 0.15rem;
+  line-height: 1.45;
+}
+
+/* Routine / Timeline Rows */
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr);
+  gap: 0.6rem 2rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+}
+
+.timeline-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-track);
+}
+
+.timeline-body h3 {
+  margin-bottom: 0.4rem;
+}
+
+.timeline-body p {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Editorial Callout Band */
+
+.callout-band {
+  background-color: var(--bg-pine);
+  color: var(--ink-inverse);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.callout-band h3 {
+  color: var(--ink-inverse);
+  margin-bottom: 0.45rem;
+}
+
+.callout-band p {
+  color: var(--ink-inverse-secondary);
+  font-size: 0.95rem;
+  max-width: 54ch;
+  margin: 0;
+}
+
+/* Chapter Pager (Prev / Next Subpage) */
+
+.chapter-pager-section {
+  padding-block: 2.5rem 3.5rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-paper);
+}
+
+.chapter-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.pager-link:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.pager-link--next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.pager-dir {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-track);
+}
+
+.pager-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -1837,7 +2445,8 @@ p:last-child {
   .calc-grid,
   .about-grid,
   .contact-grid,
-  .progression-strip {
+  .progression-strip,
+  .split-cards {
     grid-template-columns: 1fr;
   }
 
@@ -1876,6 +2485,15 @@ p:last-child {
   .menu-toggle {
     display: inline-flex;
   }
+
+  .chapters-grid,
+  .checklist-items {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-card--capstone {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1886,8 +2504,15 @@ p:last-child {
   .abc-grid,
   .offers-grid,
   .form-row,
-  .pace-headline {
+  .pace-headline,
+  .chapter-pager,
+  .timeline-row {
     grid-template-columns: 1fr;
+  }
+
+  .pager-link--next {
+    text-align: left;
+    align-items: flex-start;
   }
 
   .week-grid {

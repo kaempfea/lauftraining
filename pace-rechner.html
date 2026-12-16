@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pace- &amp; Trainingszonen-Rechner — Kapitel 04 · Lauftraining</title>
+  <meta
+    name="description"
+    content="Interaktiver Pace- und Trainingszonen-Rechner: Berechne deine Laufpace in min/km, Geschwindigkeit in km/h und deine fünf persönlichen Trainingsbereiche."
+  >
+  <meta name="theme-color" content="#1A2D26">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231A2D26'/%3E%3Crect x='7' y='10' width='18' height='12' rx='6' fill='none' stroke='%23F7F5F0' stroke-width='2.2'/%3E%3Cpath d='M12 16h8' stroke='%23C75435' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Lauftraining Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="6" />
+            <path d="M8 12h8" />
+          </svg>
+        </span>
+        <span>Lauftraining</span>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Start</a></li>
+          <li><a class="nav-link" href="index.html#ueber-mich">Über mich</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-btn is-active" id="nav-dropdown-btn" type="button" aria-expanded="false" aria-controls="nav-dropdown-menu">
+              <span>Laufwissen</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="nav-dropdown-menu" hidden>
+              <li><a href="einstieg.html"><span class="nav-dropdown-num">01</span><span>Einstieg &amp; Ausrüstung</span><span class="nav-dropdown-sub">Schuhe, Puls vs. Gefühl &amp; Start-Checkliste</span></a></li>
+              <li><a href="laufgrundlagen.html"><span class="nav-dropdown-num">02</span><span>Laufgrundlagen &amp; Technik</span><span class="nav-dropdown-sub">Haltung, Schritt, Atmung &amp; Lauf-ABC</span></a></li>
+              <li><a href="trainingsaufbau.html"><span class="nav-dropdown-num">03</span><span>Trainingsaufbau</span><span class="nav-dropdown-sub">80/20-Regel, Beispielwochen &amp; 3+1</span></a></li>
+              <li><a href="pace-rechner.html" aria-current="page"><span class="nav-dropdown-num">04</span><span>Pace-Rechner</span><span class="nav-dropdown-sub">Persönliche Trainingszonen berechnen</span></a></li>
+              <li><a href="kraft-praevention.html"><span class="nav-dropdown-num">05</span><span>Kraft &amp; Prävention</span><span class="nav-dropdown-sub">Stabi-Routine &amp; verletzungsfrei laufen</span></a></li>
+              <li><a href="ernaehrung-regeneration.html"><span class="nav-dropdown-num">06</span><span>Ernährung &amp; Regeneration</span><span class="nav-dropdown-sub">Energie, Schlaf &amp; Entlastung</span></a></li>
+              <li><a href="wettkampf.html"><span class="nav-dropdown-num">07</span><span>Wettkampf-Vorbereitung</span><span class="nav-dropdown-sub">5 km, 10 km &amp; Halbmarathon</span></a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="index.html#angebote">Angebote</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="index.html#kontakt">Kontakt</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menü öffnen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="index.html">Start</a>
+    <a href="index.html#ueber-mich">Über mich</a>
+    <span class="mobile-drawer-label">Laufwissen · 7 Kapitel</span>
+    <div class="mobile-sublinks">
+      <a href="einstieg.html"><span>01</span> Einstieg &amp; Ausrüstung</a>
+      <a href="laufgrundlagen.html"><span>02</span> Laufgrundlagen &amp; Technik</a>
+      <a href="trainingsaufbau.html"><span>03</span> Trainingsaufbau</a>
+      <a href="pace-rechner.html" aria-current="page"><span>04</span> Pace-Rechner</a>
+      <a href="kraft-praevention.html"><span>05</span> Kraft &amp; Prävention</a>
+      <a href="ernaehrung-regeneration.html"><span>06</span> Ernährung &amp; Regeneration</a>
+      <a href="wettkampf.html"><span>07</span> Wettkampf-Vorbereitung</a>
+    </div>
+    <a href="index.html#angebote">Angebote</a>
+    <a href="index.html#faq">Häufige Fragen</a>
+    <a class="btn btn--primary" href="index.html#kontakt">Erstgespräch anfragen</a>
+  </div>
+
+  <main id="hauptinhalt">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+          <a href="index.html">Start</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#laufwissen">Laufwissen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Kapitel 04</span>
+        </nav>
+        <div class="page-hero-inner">
+          <span class="eyebrow">Kapitel 04 · Interaktives Tool</span>
+          <h1>Pace- &amp; Trainingszonen-Rechner</h1>
+          <p class="page-hero-lead">
+            Welches Tempo passt zu dir? Gib eine aktuelle Referenzzeit oder dein realistisches Wettkampfziel ein — der Rechner übersetzt es direkt in fünf praxisnahe Trainingsbereiche für deinen Wochenplan.
+          </p>
+          <div class="page-hero-meta">
+            <span><strong>Distanzen:</strong> 5 km, 10 km, Halbmarathon, Marathon</span>
+            <span><strong>Ergebnis:</strong> Pace (min/km), Tempo (km/h) &amp; 5 Zonen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section" id="pace-rechner" aria-labelledby="rechner-tool">
+      <div class="container">
+        <h2 class="sr-only" id="rechner-tool">Pace und Trainingszonen berechnen</h2>
+
+        <div class="calc-grid reveal">
+          <div class="calc-panel">
+            <span class="field-label">1. Referenz-Distanz wählen</span>
+            <div class="distance-pills" role="group" aria-label="Distanz auswählen">
+              <button class="pill-btn" type="button" id="dist-5" data-km="5" aria-pressed="false">
+                5 km <span>Einstieg / Tempo</span>
+              </button>
+              <button class="pill-btn" type="button" id="dist-10" data-km="10" aria-pressed="true">
+                10 km <span>Klassiker</span>
+              </button>
+              <button class="pill-btn" type="button" id="dist-21" data-km="21.0975" aria-pressed="false">
+                Halbmarathon <span>21,1 km</span>
+              </button>
+              <button class="pill-btn" type="button" id="dist-42" data-km="42.195" aria-pressed="false">
+                Marathon <span>42,2 km</span>
+              </button>
+            </div>
+
+            <span class="field-label">2. Zeit eingeben</span>
+            <div class="time-inputs">
+              <div class="time-field">
+                <label for="input-hours">Stunden</label>
+                <input id="input-hours" type="number" min="0" max="10" value="0" inputmode="numeric">
+              </div>
+              <div class="time-field">
+                <label for="input-minutes">Minuten</label>
+                <input id="input-minutes" type="number" min="0" max="59" value="55" inputmode="numeric">
+              </div>
+              <div class="time-field">
+                <label for="input-seconds">Sekunden</label>
+                <input id="input-seconds" type="number" min="0" max="59" value="0" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="calc-error" id="calc-error" role="alert" aria-live="polite"></div>
+
+            <div class="preset-row" aria-label="Beispielzeiten laden">
+              <span class="preset-label">Oder direkt ein Beispiel testen:</span>
+              <button class="preset-chip" type="button" data-preset-km="5" data-h="0" data-m="28" data-s="0">5 km · 28:00</button>
+              <button class="preset-chip" type="button" data-preset-km="10" data-h="0" data-m="55" data-s="0">10 km · 55:00</button>
+              <button class="preset-chip" type="button" data-preset-km="21.0975" data-h="2" data-m="0" data-s="0">HM · 2:00:00</button>
+              <button class="preset-chip" type="button" data-preset-km="42.195" data-h="4" data-m="15" data-s="0">Marathon · 4:15:00</button>
+            </div>
+          </div>
+
+          <div class="calc-panel" aria-live="polite">
+            <div class="pace-headline">
+              <div>
+                <span class="pace-stat-label">Durchschnitts-Pace</span>
+                <span class="pace-stat-val tnum" id="out-pace">5:30 <small>min/km</small></span>
+              </div>
+              <div>
+                <span class="pace-stat-label">Geschwindigkeit</span>
+                <span class="pace-stat-val tnum" id="out-speed">10,9 <small>km/h</small></span>
+              </div>
+            </div>
+
+            <div class="zones-list" id="zones-list"></div>
+
+            <p class="calc-footnote">
+              Hinweis: Die Bereiche dienen als alltagstaugliche Trainingsorientierung. Bei Wärme, Höhenmetern oder nach stressigen Tagen gilt immer dein Körpergefühl vor der Zahl auf der Uhr.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to apply paces -->
+    <section class="section section--sand" aria-labelledby="zonen-praxis">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Praxishilfe</span>
+          <h2 id="zonen-praxis">Wann du bewusst von deiner Ziel-Pace abweichen darfst</h2>
+        </div>
+
+        <div class="split-cards reveal">
+          <article class="info-card">
+            <h3>Immer dein aktuelles Niveau eingeben</h3>
+            <p>
+              Trainiere nach deiner <strong>aktuellen</strong> Leistungsfähigkeit — nicht nach einer Wunschzeit, die erst in einem halben Jahr realistisch ist. Zu schnelle Trainingspaces ermüden dich unnötig und bremsen deine Entwicklung eher aus.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Wetter, Profil &amp; Tagesform mitdenken</h3>
+            <p>
+              Ab ca. 22 °C, bei Gegenwind, auf hügeligen Waldwegen oder nach kurzen Nächten darf deine Grundlagenpace problemlos <strong>15–30 Sekunden pro Kilometer langsamer</strong> sein. Entscheidend ist die innere Beanspruchung, nicht die Stoppuhr.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Pager -->
+    <nav class="chapter-pager-section" aria-label="Kapitelnavigation">
+      <div class="container chapter-pager">
+        <a class="pager-link" href="trainingsaufbau.html">
+          <span class="pager-dir">&larr; Vorheriges Kapitel</span>
+          <span class="pager-title">03 · Trainingsaufbau</span>
+        </a>
+        <a class="pager-link pager-link--next" href="kraft-praevention.html">
+          <span class="pager-dir">Nächstes Kapitel &rarr;</span>
+          <span class="pager-title">05 · Kraft, Mobilität &amp; Prävention</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="6" />
+                <path d="M8 12h8" />
+              </svg>
+            </span>
+            <span>Lauftraining</span>
+          </a>
+          <p class="footer-tagline">Fundiertes, alltagstaugliches Lauftraining — mit Struktur, sauberer Technik und Freude an jedem Kilometer.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer-Navigation">
+          <li><a href="einstieg.html">Einstieg</a></li>
+          <li><a href="laufgrundlagen.html">Laufgrundlagen</a></li>
+          <li><a href="trainingsaufbau.html">Trainingsaufbau</a></li>
+          <li><a href="pace-rechner.html">Pace-Rechner</a></li>
+          <li><a href="kraft-praevention.html">Kraft &amp; Prävention</a></li>
+          <li><a href="ernaehrung-regeneration.html">Ernährung &amp; Regeneration</a></li>
+          <li><a href="wettkampf.html">Wettkampf</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Lauftraining · Zertifizierte Lauftrainerin</span>
+        <div class="footer-legal">
+          <a href="index.html#kontakt">Impressum (Platzhalter)</a>
+          <a href="index.html#kontakt">Datenschutz (Platzhalter)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

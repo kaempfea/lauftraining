@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laufgrundlagen &amp; Technik — Kapitel 02 · Lauftraining</title>
+  <meta
+    name="description"
+    content="Wie läuft man am besten? Verständliche Laufgrundlagen zu Körperhaltung, Fußaufsatz, Schrittfrequenz, Armarbeit, Atmung und 5-Minuten-Lauf-ABC."
+  >
+  <meta name="theme-color" content="#1A2D26">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231A2D26'/%3E%3Crect x='7' y='10' width='18' height='12' rx='6' fill='none' stroke='%23F7F5F0' stroke-width='2.2'/%3E%3Cpath d='M12 16h8' stroke='%23C75435' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Lauftraining Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="6" />
+            <path d="M8 12h8" />
+          </svg>
+        </span>
+        <span>Lauftraining</span>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Start</a></li>
+          <li><a class="nav-link" href="index.html#ueber-mich">Über mich</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-btn is-active" id="nav-dropdown-btn" type="button" aria-expanded="false" aria-controls="nav-dropdown-menu">
+              <span>Laufwissen</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="nav-dropdown-menu" hidden>
+              <li><a href="einstieg.html"><span class="nav-dropdown-num">01</span><span>Einstieg &amp; Ausrüstung</span><span class="nav-dropdown-sub">Schuhe, Puls vs. Gefühl &amp; Start-Checkliste</span></a></li>
+              <li><a href="laufgrundlagen.html" aria-current="page"><span class="nav-dropdown-num">02</span><span>Laufgrundlagen &amp; Technik</span><span class="nav-dropdown-sub">Haltung, Schritt, Atmung &amp; Lauf-ABC</span></a></li>
+              <li><a href="trainingsaufbau.html"><span class="nav-dropdown-num">03</span><span>Trainingsaufbau</span><span class="nav-dropdown-sub">80/20-Regel, Beispielwochen &amp; 3+1</span></a></li>
+              <li><a href="pace-rechner.html"><span class="nav-dropdown-num">04</span><span>Pace-Rechner</span><span class="nav-dropdown-sub">Persönliche Trainingszonen berechnen</span></a></li>
+              <li><a href="kraft-praevention.html"><span class="nav-dropdown-num">05</span><span>Kraft &amp; Prävention</span><span class="nav-dropdown-sub">Stabi-Routine &amp; verletzungsfrei laufen</span></a></li>
+              <li><a href="ernaehrung-regeneration.html"><span class="nav-dropdown-num">06</span><span>Ernährung &amp; Regeneration</span><span class="nav-dropdown-sub">Energie, Schlaf &amp; Entlastung</span></a></li>
+              <li><a href="wettkampf.html"><span class="nav-dropdown-num">07</span><span>Wettkampf-Vorbereitung</span><span class="nav-dropdown-sub">5 km, 10 km &amp; Halbmarathon</span></a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="index.html#angebote">Angebote</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="index.html#kontakt">Kontakt</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menü öffnen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="index.html">Start</a>
+    <a href="index.html#ueber-mich">Über mich</a>
+    <span class="mobile-drawer-label">Laufwissen · 7 Kapitel</span>
+    <div class="mobile-sublinks">
+      <a href="einstieg.html"><span>01</span> Einstieg &amp; Ausrüstung</a>
+      <a href="laufgrundlagen.html" aria-current="page"><span>02</span> Laufgrundlagen &amp; Technik</a>
+      <a href="trainingsaufbau.html"><span>03</span> Trainingsaufbau</a>
+      <a href="pace-rechner.html"><span>04</span> Pace-Rechner</a>
+      <a href="kraft-praevention.html"><span>05</span> Kraft &amp; Prävention</a>
+      <a href="ernaehrung-regeneration.html"><span>06</span> Ernährung &amp; Regeneration</a>
+      <a href="wettkampf.html"><span>07</span> Wettkampf-Vorbereitung</a>
+    </div>
+    <a href="index.html#angebote">Angebote</a>
+    <a href="index.html#faq">Häufige Fragen</a>
+    <a class="btn btn--primary" href="index.html#kontakt">Erstgespräch anfragen</a>
+  </div>
+
+  <main id="hauptinhalt">
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--pine">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+          <a href="index.html">Start</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#laufwissen">Laufwissen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Kapitel 02</span>
+        </nav>
+        <div class="page-hero-inner">
+          <span class="eyebrow">Kapitel 02 · Laufgrundlagen &amp; Technik</span>
+          <h1>Wie läuft man eigentlich am besten?</h1>
+          <p class="page-hero-lead">
+            Es gibt nicht den einen perfekten Laufstil für alle — aber es gibt klare biomechanische Prinzipien, die das Laufen leichter, ökonomischer und gelenkschonender machen.
+          </p>
+          <div class="page-hero-meta">
+            <span><strong>Ziel:</strong> Locker, leise &amp; effizient laufen</span>
+            <span><strong>Grundsatz:</strong> Ein Impuls pro Woche statt Überkorrektur</span>
+            <span><strong>Inklusive:</strong> 5-Minuten-Lauf-ABC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Technique Guide -->
+    <section class="section section--pine" aria-labelledby="technik-heading" style="padding-top:3.25rem;">
+      <div class="container">
+        <h2 class="sr-only" id="technik-heading">Fünf Prinzipien für eine saubere Lauftechnik</h2>
+        <div class="technique-layout">
+          <div class="technique-media reveal">
+            <figure class="technique-photo">
+              <img
+                src="assets/images/running-technique.jpg"
+                alt="Läufer auf einer roten Tartanbahn mit aufrechter Haltung, entspannten Armen und sauberem Fußaufsatz"
+                width="1152"
+                height="896"
+              >
+            </figure>
+            <p class="technique-caption">
+              Gute Lauftechnik wirkt leise, rund und unverkrampft: aufrechter Oberkörper, aktiver Abdruck aus der Hüfte und kurze, federnde Schritte unter dem Körperschwerpunkt.
+            </p>
+          </div>
+
+          <div class="technique-list reveal" id="technique-accordion">
+            <div class="technique-item">
+              <button class="technique-trigger" type="button" aria-expanded="true" aria-controls="tech-panel-1" id="tech-btn-1">
+                <span class="technique-trigger-left">
+                  <span class="technique-index">01</span>
+                  <span class="technique-title">Körperhaltung &amp; Blickführung</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-1" role="region" aria-labelledby="tech-btn-1">
+                <p>
+                  Laufe aufrecht und „groß“, als würde ein feiner Faden deinen Scheitel sanft nach oben ziehen. Die minimale Vorlage entsteht aus dem gesamten Körper ab den Sprunggelenken — nicht durch ein Einknicken in der Hüfte. Dein Blick geht entspannt 15 bis 20 Meter nach vorn.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Stolzes Brustbein, offene Hüfte, entspannter Kiefer.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Blick auf die Füße und „Sitzen“ in der Hüfte bei Müdigkeit.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="technique-item">
+              <button class="technique-trigger" type="button" aria-expanded="false" aria-controls="tech-panel-2" id="tech-btn-2">
+                <span class="technique-trigger-left">
+                  <span class="technique-index">02</span>
+                  <span class="technique-title">Fußaufsatz &amp; Schrittfrequenz</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-2" role="region" aria-labelledby="tech-btn-2" hidden>
+                <p>
+                  Wichtiger als die Frage „Vorfuß oder Ferse?“ ist <em>wo</em> dein Fuß landet: möglichst nahe unter deinem Körperschwerpunkt statt weit vor dem Knie. Eine etwas höhere, lockere Schrittfrequenz (häufig um 165–180 Schritte pro Minute als grobe Orientierung) verkürzt den Schritt automatisch und reduziert Bremskräfte.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Leise und federnd auftreten — als würdest du auf warmem Sand laufen.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Zu große Schritte („Overstriding“) mit gestrecktem Bein vor dem Körper.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="technique-item">
+              <button class="technique-trigger" type="button" aria-expanded="false" aria-controls="tech-panel-3" id="tech-btn-3">
+                <span class="technique-trigger-left">
+                  <span class="technique-index">03</span>
+                  <span class="technique-title">Armarbeit &amp; lockere Schultern</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-3" role="region" aria-labelledby="tech-btn-3" hidden>
+                <p>
+                  Deine Arme geben den Rhythmus vor und stabilisieren den Rumpf. Halte die Ellenbogen locker bei etwa 85–90 Grad und führe sie nach vorn und hinten — nicht quer vor der Brust. Die Hände bleiben entspannt geöffnet, als hieltest du jeweils einen Kartoffelchip zwischen Daumen und Zeigefinger.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Schultern alle 10 Minuten kurz bewusst fallen lassen und ausschütteln.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Hochgezogene Schultern und geballte Fäuste bei Anstrengung.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="technique-item">
+              <button class="technique-trigger" type="button" aria-expanded="false" aria-controls="tech-panel-4" id="tech-btn-4">
+                <span class="technique-trigger-left">
+                  <span class="technique-index">04</span>
+                  <span class="technique-title">Atmung &amp; das richtige Tempo-Gefühl</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-4" role="region" aria-labelledby="tech-btn-4" hidden>
+                <p>
+                  Atme tief und ruhig in den Bauch — durch Mund und Nase gemeinsam, sobald die Belastung steigt. Ein fester Zähl-Rhythmus ist kein Muss; entscheidend ist ein vollständiges Ausatmen. Für lockere Läufe bleibt der einfache Gesprächstest dein verlässlichster Kompass.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    3 Schritte ein, 3 Schritte aus bei ruhigem Tempo — ganz ohne Zwang.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Flache Brustatmung durch zu schnelles Starttempo in den ersten 5 Minuten.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="technique-item">
+              <button class="technique-trigger" type="button" aria-expanded="false" aria-controls="tech-panel-5" id="tech-btn-5">
+                <span class="technique-trigger-left">
+                  <span class="technique-index">05</span>
+                  <span class="technique-title">Untergrund &amp; Bewegungsvielfalt</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-5" role="region" aria-labelledby="tech-btn-5" hidden>
+                <p>
+                  Wechsle regelmäßig zwischen Asphalt, Parkwegen, Waldtrails und leicht hügeligem Gelände. Unterschiedliche Untergründe trainieren deine Fußmuskulatur und Propriozeption ganz nebenbei — ohne zusätzliche Übungen.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Mindestens einen Lauf pro Woche auf weichem Wald- oder Parkweg planen.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Immer exakt dieselbe flache Asphalt-Runde im selben Schuhpaar laufen.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Minute Warm-up & Lauf-ABC -->
+        <div class="abc-block reveal">
+          <div class="abc-header">
+            <h3>5 Minuten vor schnellen Läufen: Kleines Lauf-ABC</h3>
+            <p>Nach 10 Minuten lockerem Einlaufen bereiten diese drei Klassiker deine Muskulatur und Fußgelenke ideal auf saubereres Laufen vor.</p>
+          </div>
+          <div class="abc-grid">
+            <article class="abc-card">
+              <h4>Fußgelenksarbeit</h4>
+              <p>Kurze, schnelle Schritte mit aktivem Abrollen über den Vorfuß und sauberer Streckung im Sprunggelenk — der Oberkörper bleibt ruhig und aufrecht.</p>
+              <span class="abc-dose">2 × 25 Meter · locker zurückgehen</span>
+            </article>
+            <article class="abc-card">
+              <h4>Skippings &amp; Anfersen</h4>
+              <p>Knie aktiv nach vorn-oben anheben (Skippings) bzw. Fersen rhythmisch Richtung Gesäß ziehen — schult Frequenz, Hüftstreckung und Armkoordination.</p>
+              <span class="abc-dose">Je 2 × 25 Meter · hohe Qualität vor Tempo</span>
+            </article>
+            <article class="abc-card">
+              <h4>Steigerungsläufe</h4>
+              <p>Über 60–80 Meter fließend vom gemütlichen Trab bis in ein zügiges, kontrolliertes Tempo beschleunigen — nie im Vollsprint, immer technisch sauber.</p>
+              <span class="abc-dose">3–4 Wiederholungen · 1 Min. Gehpause</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Praxis-Tipp: Technik im Alltag umsetzen -->
+    <section class="section" aria-labelledby="alltag-heading">
+      <div class="container">
+        <div class="callout-band reveal">
+          <div>
+            <h3 id="alltag-heading">So setzt du Lauftechnik ohne Verkrampfung um</h3>
+            <p>
+              Versuche nie, beim nächsten Lauf alle fünf Punkte gleichzeitig zu verändern. Such dir für eine Woche genau <strong>einen kurzen Fokus</strong> aus — zum Beispiel bei jedem Kilometerzeichen kurz die Schultern fallen zu lassen oder bergauf bewusst kürzere Schritte zu machen.
+            </p>
+          </div>
+          <a class="btn btn--accent" href="index.html#angebote">Lauf-Check anfragen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Pager -->
+    <nav class="chapter-pager-section" aria-label="Kapitelnavigation">
+      <div class="container chapter-pager">
+        <a class="pager-link" href="einstieg.html">
+          <span class="pager-dir">&larr; Vorheriges Kapitel</span>
+          <span class="pager-title">01 · Einstieg &amp; Ausrüstung</span>
+        </a>
+        <a class="pager-link pager-link--next" href="trainingsaufbau.html">
+          <span class="pager-dir">Nächstes Kapitel &rarr;</span>
+          <span class="pager-title">03 · Trainingsaufbau</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="6" />
+                <path d="M8 12h8" />
+              </svg>
+            </span>
+            <span>Lauftraining</span>
+          </a>
+          <p class="footer-tagline">Fundiertes, alltagstaugliches Lauftraining — mit Struktur, sauberer Technik und Freude an jedem Kilometer.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer-Navigation">
+          <li><a href="einstieg.html">Einstieg</a></li>
+          <li><a href="laufgrundlagen.html">Laufgrundlagen</a></li>
+          <li><a href="trainingsaufbau.html">Trainingsaufbau</a></li>
+          <li><a href="pace-rechner.html">Pace-Rechner</a></li>
+          <li><a href="kraft-praevention.html">Kraft &amp; Prävention</a></li>
+          <li><a href="ernaehrung-regeneration.html">Ernährung &amp; Regeneration</a></li>
+          <li><a href="wettkampf.html">Wettkampf</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Lauftraining · Zertifizierte Lauftrainerin</span>
+        <div class="footer-legal">
+          <a href="index.html#kontakt">Impressum (Platzhalter)</a>
+          <a href="index.html#kontakt">Datenschutz (Platzhalter)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
