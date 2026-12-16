@@ -16,7 +16,7 @@
   /* ------------------------------------------------------------------------
      1b. Theme Toggle (Light / Deep Forest Green Dark Mode)
      ------------------------------------------------------------------------ */
-  const THEME_KEY = 'laufweise-theme';
+  const THEME_KEY = 'spurwechsel-theme';
   const themeToggle = document.getElementById('theme-toggle');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
@@ -545,7 +545,7 @@
       const body = encodeURIComponent(
         `Hallo,\n\nich heiße ${name} (${email}) und melde mich zum Thema „${topic}“:\n\n${message}\n\nViele Grüße\n${name}`
       );
-      const mailtoHref = `mailto:hallo@beispiel-lauftraining.de?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:hallo@spurwechsel-laufen.de?subject=${subject}&body=${body}`;
 
       formStatus.hidden = false;
       formStatus.style.backgroundColor = 'var(--accent-sage-soft)';
