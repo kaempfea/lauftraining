@@ -341,16 +341,19 @@
     track.setAttribute('aria-hidden', 'true');
     track.innerHTML = `
       <div class="header-runner" id="header-runner">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <g class="runner-body">
-            <circle cx="14.2" cy="4.2" r="1.95" fill="currentColor" />
-            <path class="runner-arm-b" d="M12.4 7.6 L11.8 10.6 L14.5 10.2" fill="none" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-            <path class="runner-leg-b" d="M10.8 12.2 L12.3 15.6 L10.2 19.2" fill="none" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="13" y1="6.8" x2="10.8" y2="12.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <path class="runner-leg-a" d="M10.8 12.2 L12.3 15.6 L10.2 19.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-            <path class="runner-arm-a" d="M12.4 7.6 L11.8 10.6 L14.5 10.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-        </svg>
+        <div class="header-runner-shadow"></div>
+        <div class="header-runner-hop">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g class="runner-body">
+              <circle cx="14.2" cy="4.2" r="1.95" fill="currentColor" />
+              <path class="runner-arm-b" d="M12.4 7.6 L11.8 10.6 L14.5 10.2" fill="none" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="runner-leg-b" d="M10.8 12.2 L12.3 15.6 L10.2 19.2" fill="none" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="13" y1="6.8" x2="10.8" y2="12.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="runner-leg-a" d="M10.8 12.2 L12.3 15.6 L10.2 19.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="runner-arm-a" d="M12.4 7.6 L11.8 10.6 L14.5 10.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
       </div>
     `;
     siteHeader.appendChild(track);
