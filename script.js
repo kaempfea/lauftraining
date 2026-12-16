@@ -329,6 +329,59 @@
   }
 
   /* ------------------------------------------------------------------------
+     1d. Subtle Abstract Header Jogger (left -> right every 4 minutes)
+     ------------------------------------------------------------------------ */
+  const siteHeader = document.querySelector('.site-header');
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (siteHeader && !prefersReducedMotion) {
+    const track = document.createElement('div');
+    track.className = 'header-runner-track';
+    track.setAttribute('aria-hidden', 'true');
+    track.innerHTML = `
+      <div class="header-runner" id="header-runner">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="runner-body">
+            <circle cx="14.2" cy="4.2" r="1.95" fill="currentColor" />
+            <path class="runner-arm-b" d="M12.4 7.6 L11.8 10.6 L14.5 10.2" fill="none" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="runner-leg-b" d="M10.8 12.2 L12.3 15.6 L10.2 19.2" fill="none" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="13" y1="6.8" x2="10.8" y2="12.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path class="runner-leg-a" d="M10.8 12.2 L12.3 15.6 L10.2 19.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="runner-arm-a" d="M12.4 7.6 L11.8 10.6 L14.5 10.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+    `;
+    siteHeader.appendChild(track);
+
+    const runnerEl = track.querySelector('#header-runner');
+    const FOUR_MINUTES_MS = 4 * 60 * 1000;
+
+    const triggerJog = () => {
+      if (!runnerEl) return;
+      runnerEl.classList.remove('is-running');
+      // Force reflow so the CSS animation restarts cleanly from the left edge
+      void runnerEl.offsetWidth;
+      runnerEl.classList.add('is-running');
+    };
+
+    if (runnerEl) {
+      runnerEl.addEventListener('animationend', (event) => {
+        if (event.animationName === 'header-runner-cross') {
+          runnerEl.classList.remove('is-running');
+        }
+      });
+
+      // Start shortly after page load so visitors see it, then repeat every 4 minutes
+      window.setTimeout(() => {
+        triggerJog();
+        window.setInterval(triggerJog, FOUR_MINUTES_MS);
+      }, 2500);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      2. Desktop Navigation Dropdown ("Laufwissen")
      ------------------------------------------------------------------------ */
   const dropdownBtn = document.getElementById('nav-dropdown-btn');
@@ -402,6 +455,7 @@
      4. Active Section Highlighting in Header Nav (for in-page hash links)
      ------------------------------------------------------------------------ */
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const startNavLink = navLinks.find((link) => link.getAttribute('aria-current') === 'page');
   const hashNavLinks = navLinks.filter((link) => {
     const href = link.getAttribute('href') || '';
     return href.startsWith('#') && href.length > 1;
@@ -417,6 +471,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const activeHref = `#${entry.target.id}`;
+            if (startNavLink) startNavLink.classList.remove('is-active');
             hashNavLinks.forEach((link) => {
               link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
             });
@@ -427,6 +482,19 @@
     );
 
     observedSections.forEach((sec) => navObserver.observe(sec));
+
+    if (startNavLink) {
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (window.scrollY < 240) {
+            hashNavLinks.forEach((link) => link.classList.remove('is-active'));
+            startNavLink.classList.add('is-active');
+          }
+        },
+        { passive: true }
+      );
+    }
   }
 
   /* ------------------------------------------------------------------------

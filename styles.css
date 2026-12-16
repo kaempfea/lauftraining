@@ -580,6 +580,134 @@ p:last-child {
   transition: background-color var(--dur-med) var(--ease-out);
 }
 
+/* Subtle Abstract Header Jogger (runs left -> right every 4 minutes) */
+
+.header-runner-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.header-runner {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--accent-track);
+  opacity: 0;
+  transform: translateX(-28px);
+  will-change: transform, opacity;
+}
+
+.header-runner.is-running {
+  animation: header-runner-cross 18s linear 1 forwards;
+}
+
+.header-runner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.header-runner.is-running .runner-body {
+  animation: runner-bob 0.34s ease-in-out infinite alternate;
+}
+
+.header-runner.is-running .runner-leg-a {
+  transform-origin: 10.8px 12.2px;
+  animation: runner-leg-a 0.68s ease-in-out infinite;
+}
+
+.header-runner.is-running .runner-leg-b {
+  transform-origin: 10.8px 12.2px;
+  animation: runner-leg-b 0.68s ease-in-out infinite;
+}
+
+.header-runner.is-running .runner-arm-a {
+  transform-origin: 12.4px 7.6px;
+  animation: runner-arm-a 0.68s ease-in-out infinite;
+}
+
+.header-runner.is-running .runner-arm-b {
+  transform-origin: 12.4px 7.6px;
+  animation: runner-arm-b 0.68s ease-in-out infinite;
+}
+
+@keyframes header-runner-cross {
+  0% {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+  2.5% {
+    opacity: 0.82;
+  }
+  97.5% {
+    opacity: 0.82;
+  }
+  100% {
+    transform: translateX(calc(100vw + 28px));
+    opacity: 0;
+  }
+}
+
+@keyframes runner-bob {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-1.6px);
+  }
+}
+
+@keyframes runner-leg-a {
+  0%, 100% {
+    transform: rotate(-34deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+@keyframes runner-leg-b {
+  0%, 100% {
+    transform: rotate(38deg);
+  }
+  50% {
+    transform: rotate(-34deg);
+  }
+}
+
+@keyframes runner-arm-a {
+  0%, 100% {
+    transform: rotate(38deg);
+  }
+  50% {
+    transform: rotate(-34deg);
+  }
+}
+
+@keyframes runner-arm-b {
+  0%, 100% {
+    transform: rotate(-34deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-runner-track {
+    display: none;
+  }
+}
+
 .header-inner {
   display: flex;
   align-items: center;
