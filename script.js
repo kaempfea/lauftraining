@@ -115,7 +115,7 @@
         b3 = 0.86650 * b3 + white * 0.3104856;
         b4 = 0.55000 * b4 + white * 0.5329522;
         b5 = -0.7616 * b5 - white * 0.0168980;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.065;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.032;
         b6 = white * 0.115926;
       }
 
@@ -133,36 +133,35 @@
     if (!audioCtx || !masterGain || !isAudioPlaying) return;
     const delayMs = typeof initialDelayMs === 'number'
       ? initialDelayMs
-      : 5500 + Math.random() * 7500;
+      : 4500 + Math.random() * 6500;
 
     birdTimer = window.setTimeout(() => {
       if (!audioCtx || audioCtx.state !== 'running' || !isAudioPlaying) return;
 
       const now = audioCtx.currentTime;
-      const notes = Math.random() > 0.45 ? 2 : 3;
-      const baseFreq = 2600 + Math.random() * 800;
+      const phrase = Math.random() > 0.45 ? [1, 1.14, 0.94] : [1, 0.88];
+      const baseFreq = 1850 + Math.random() * 650;
 
-      for (let n = 0; n < notes; n += 1) {
-        const start = now + n * (0.14 + Math.random() * 0.05);
-        const dur = 0.09 + Math.random() * 0.05;
+      phrase.forEach((ratio, idx) => {
+        const start = now + idx * (0.19 + Math.random() * 0.06);
+        const dur = 0.14 + Math.random() * 0.07;
 
         const osc = audioCtx.createOscillator();
         const env = audioCtx.createGain();
         const filter = audioCtx.createBiquadFilter();
 
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(baseFreq * (n % 2 === 0 ? 1 : 0.92), start);
+        osc.frequency.setValueAtTime(baseFreq * ratio, start);
         osc.frequency.exponentialRampToValueAtTime(
-          baseFreq * (n % 2 === 0 ? 1.15 : 0.84),
+          baseFreq * ratio * (idx % 2 === 0 ? 1.09 : 0.91),
           start + dur
         );
 
-        filter.type = 'bandpass';
-        filter.frequency.value = baseFreq;
-        filter.Q.value = 1.5;
+        filter.type = 'lowpass';
+        filter.frequency.value = 3200;
 
         env.gain.setValueAtTime(0.0001, start);
-        env.gain.linearRampToValueAtTime(0.032, start + dur * 0.35);
+        env.gain.linearRampToValueAtTime(0.036, start + dur * 0.35);
         env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
 
         osc.connect(filter);
@@ -170,8 +169,8 @@
         env.connect(masterGain);
 
         osc.start(start);
-        osc.stop(start + dur + 0.02);
-      }
+        osc.stop(start + dur + 0.03);
+      });
 
       scheduleDistantBird();
     }, delayMs);
@@ -189,56 +188,60 @@
 
     const pinkBuffer = createPinkNoiseBuffer(audioCtx, 6);
 
-    // Layer 1: Gentle wind through pine trees
+    // Layer 1: Very soft, warm pine-treetop breeze (lowpass-rounded, zero harsh hiss)
     const windSrc = audioCtx.createBufferSource();
     windSrc.buffer = pinkBuffer;
     windSrc.loop = true;
 
     const windFilter = audioCtx.createBiquadFilter();
     windFilter.type = 'bandpass';
-    windFilter.frequency.value = 430;
-    windFilter.Q.value = 0.8;
+    windFilter.frequency.value = 280;
+    windFilter.Q.value = 0.95;
+
+    const windLowpass = audioCtx.createBiquadFilter();
+    windLowpass.type = 'lowpass';
+    windLowpass.frequency.value = 620;
 
     const windLfo = audioCtx.createOscillator();
     windLfo.type = 'sine';
-    windLfo.frequency.value = 0.07;
+    windLfo.frequency.value = 0.06;
     const windLfoDepth = audioCtx.createGain();
-    windLfoDepth.gain.value = 180;
+    windLfoDepth.gain.value = 95;
     windLfo.connect(windLfoDepth);
     windLfoDepth.connect(windFilter.frequency);
 
     const windGain = audioCtx.createGain();
-    windGain.gain.value = 0.72;
+    windGain.gain.value = 0.34;
 
     windSrc.connect(windFilter);
-    windFilter.connect(windGain);
+    windFilter.connect(windLowpass);
+    windLowpass.connect(windGain);
     windGain.connect(masterGain);
 
-    // Layer 2: Soft distant mountain brook
+    // Layer 2: Barely-there distant mountain brook murmur
     const brookSrc = audioCtx.createBufferSource();
     brookSrc.buffer = pinkBuffer;
     brookSrc.loop = true;
 
     const brookBand = audioCtx.createBiquadFilter();
     brookBand.type = 'bandpass';
-    brookBand.frequency.value = 920;
-    brookBand.Q.value = 1.25;
+    brookBand.frequency.value = 640;
+    brookBand.Q.value = 1.4;
 
     const brookSoften = audioCtx.createBiquadFilter();
-    brookSoften.type = 'highshelf';
-    brookSoften.frequency.value = 2000;
-    brookSoften.gain.value = -8;
+    brookSoften.type = 'lowpass';
+    brookSoften.frequency.value = 1150;
 
     const brookLfo = audioCtx.createOscillator();
     brookLfo.type = 'sine';
-    brookLfo.frequency.value = 0.25;
+    brookLfo.frequency.value = 0.22;
     const brookLfoDepth = audioCtx.createGain();
-    brookLfoDepth.gain.value = 120;
+    brookLfoDepth.gain.value = 70;
     brookLfo.connect(brookLfoDepth);
     brookLfoDepth.connect(brookBand.frequency);
 
     const brookGain = audioCtx.createGain();
-    brookGain.gain.value = 0.28;
+    brookGain.gain.value = 0.1;
 
     brookSrc.connect(brookBand);
     brookBand.connect(brookSoften);
@@ -258,12 +261,12 @@
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(0.42, now + fadeSeconds);
+    masterGain.gain.linearRampToValueAtTime(0.28, now + fadeSeconds);
 
     isAudioPlaying = true;
     updateSoundButton(true);
     if (birdTimer) window.clearTimeout(birdTimer);
-    scheduleDistantBird(2400);
+    scheduleDistantBird(1800);
   }
 
   function startNatureSound() {
