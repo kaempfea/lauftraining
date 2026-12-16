@@ -1,8 +1,57 @@
 /* ==========================================================================
    Lauftraining — Editorial Design System
    Palette: Warm Chalk, Deep Forest Pine, Stone Sand, Tartan Terracotta
-   Typography: Lora (Display) + Plus Jakarta Sans (Body & UI)
+   Typography: Lora (Display) + Plus Jakarta Sans (Body & UI) — locally hosted
    ========================================================================== */
+
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(assets/fonts/lora-normal-400-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(assets/fonts/lora-normal-400-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/fonts/plus-jakarta-sans-normal-400-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/fonts/plus-jakarta-sans-normal-400-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   /* Surfaces */
@@ -2194,7 +2243,32 @@ p:last-child {
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
   background-color: var(--accent-sage-soft);
-  color: var(--bg-pine);
+  color: var(--ink-primary);
+  border: 1px solid transparent;
+}
+
+.form-status.is-success {
+  background-color: var(--accent-sage-soft);
+  color: var(--ink-primary);
+  border-color: hsla(148, 26%, 35%, 0.25);
+}
+
+.form-status.is-error {
+  background-color: var(--accent-track-soft);
+  color: var(--accent-track-hover);
+  border-color: hsla(12, 58%, 48%, 0.25);
+}
+
+[data-theme='dark'] .form-status.is-success {
+  background-color: var(--accent-sage-soft);
+  color: var(--ink-primary);
+  border-color: hsla(146, 42%, 70%, 0.3);
+}
+
+[data-theme='dark'] .form-status.is-error {
+  background-color: var(--accent-track-soft);
+  color: hsl(14, 82%, 78%);
+  border-color: hsla(13, 68%, 60%, 0.35);
 }
 
 .form-status[hidden] {
@@ -2847,6 +2921,12 @@ p:last-child {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.checklist-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .checklist-counter {
   font-size: 0.85rem;
   font-weight: 700;
@@ -2855,6 +2935,108 @@ p:last-child {
   background-color: var(--accent-sage-soft);
   color: var(--bg-pine);
   font-variant-numeric: tabular-nums;
+}
+
+.checklist-reset {
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.checklist-reset:hover {
+  color: var(--accent-track);
+}
+
+.checklist-reset[hidden] {
+  display: none;
+}
+
+/* Interactive Psychology Reflection (kopf-motivation.html) */
+.mind-quiz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.mind-quiz-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mind-question {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.mind-question-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.8rem;
+}
+
+.mind-question .segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.mind-question .seg-btn {
+  border: 1px solid var(--border-medium);
+  background-color: var(--bg-paper);
+  color: var(--ink-secondary);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+}
+
+.mind-question .seg-btn[aria-pressed='true'] {
+  background-color: var(--bg-pine);
+  border-color: var(--bg-pine);
+  color: var(--ink-inverse);
+}
+
+[data-theme='dark'] .mind-question .seg-btn[aria-pressed='true'] {
+  background-color: var(--accent-track);
+  border-color: var(--accent-track);
+  color: var(--ink-inverse);
+}
+
+.mind-result {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-left: 3px solid var(--accent-track);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.mind-result h3 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  margin-bottom: 0.65rem;
+}
+
+.mind-result p {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin: 0;
 }
 
 .checklist-items {
@@ -3042,7 +3224,8 @@ p:last-child {
   .contact-grid,
   .progression-strip,
   .split-cards,
-  .page-hero-grid {
+  .page-hero-grid,
+  .mind-quiz-grid {
     grid-template-columns: 1fr;
   }
 

@@ -762,11 +762,53 @@
   updateCalculator();
 
   /* ------------------------------------------------------------------------
-     9. Interactive Checklists (einstieg.html & wettkampf.html)
+     9. Interactive Checklists with localStorage Persistence
      ------------------------------------------------------------------------ */
   document.querySelectorAll('[data-checklist]').forEach((box) => {
     const checkboxes = Array.from(box.querySelectorAll('input[type="checkbox"]'));
     const counter = box.querySelector('[data-checklist-counter]');
+    const pageKey = window.location.pathname.split('/').pop() || 'index.html';
+
+    // Restore previously saved state
+    checkboxes.forEach((cb) => {
+      if (!cb.id) return;
+      try {
+        const saved = localStorage.getItem(`spurwechsel-check:${pageKey}:${cb.id}`);
+        if (saved === '1') cb.checked = true;
+      } catch (e) {
+        // Ignore storage errors in restricted browsing modes
+      }
+    });
+
+    // Inject subtle reset button beside the counter
+    let resetBtn = null;
+    if (counter && counter.parentElement) {
+      const wrap = document.createElement('div');
+      wrap.className = 'checklist-controls';
+      counter.parentElement.insertBefore(wrap, counter);
+      wrap.appendChild(counter);
+
+      resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'checklist-reset';
+      resetBtn.textContent = 'Zurücksetzen';
+      resetBtn.hidden = true;
+      wrap.appendChild(resetBtn);
+
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+          if (cb.id) {
+            try {
+              localStorage.removeItem(`spurwechsel-check:${pageKey}:${cb.id}`);
+            } catch (e) {
+              // Ignore
+            }
+          }
+        });
+        updateChecklist();
+      });
+    }
 
     function updateChecklist() {
       let checked = 0;
@@ -774,9 +816,23 @@
         const label = cb.closest('.checklist-item');
         if (cb.checked) checked += 1;
         if (label) label.classList.toggle('is-checked', cb.checked);
+        if (cb.id) {
+          try {
+            if (cb.checked) {
+              localStorage.setItem(`spurwechsel-check:${pageKey}:${cb.id}`, '1');
+            } else {
+              localStorage.removeItem(`spurwechsel-check:${pageKey}:${cb.id}`);
+            }
+          } catch (e) {
+            // Ignore
+          }
+        }
       });
       if (counter) {
         counter.textContent = `${checked} / ${checkboxes.length} abgehakt`;
+      }
+      if (resetBtn) {
+        resetBtn.hidden = checked === 0;
       }
     }
 
@@ -811,6 +867,14 @@
       keySession: 'Schlüsseleinheit: Langer Lauf + einzelne Abschnitte im geplanten Halbmarathon-Tempo',
       taper: 'Tapering: Letzte 14 Tage Umfang um 25–40 % reduzieren, Schlaf & Kohlenhydrate priorisieren.',
       pacing: 'Pacing-Tipp: Die ersten 10 km sollten sich „fast zu leicht“ anfühlen — das Rennen beginnt gedanklich erst ab Kilometer 15. Verpflegung ab km 5 regelmäßig nutzen!',
+    },
+    trail: {
+      title: 'Erster Trail-Lauf (10–25 km) — Natur, Trittsicherheit & Gelassenheit',
+      duration: '8–12 Wochen Vorbereitung (1×/Woche auf Wald-, Schotter- oder Wurzelwegen)',
+      longRun: 'Ausdauer & Höhenmeter: Zeit auf den Beinen zählt mehr als Kilometer — zügiges Bergauf-Gehen (Power-Hiking) bewusst üben',
+      keySession: 'Schlüsseleinheit: Hügeliges Fahrtspiel auf unebenem Untergrund + lockeres, kurzes Bergab-Laufen für Trittsicherheit',
+      taper: 'Letzte Tage & Pflichtausrüstung: Ausschreibung prüfen (oft Trinkbecher, Windjacke oder Handy Pflicht), Profilsohle vorab einlaufen.',
+      pacing: 'Pacing-Tipp: Vergiss deine Straßen-Pace! Steuere nach Gefühl und Atmung, gehe steile Rampen frühzeitig zügig hoch und genieße die Trails.',
     },
   };
 
@@ -865,8 +929,8 @@
 
       if (!name || !email || !email.includes('@') || !message) {
         formStatus.hidden = false;
-        formStatus.style.backgroundColor = 'var(--accent-track-soft)';
-        formStatus.style.color = 'var(--accent-track-hover)';
+        formStatus.classList.remove('is-success');
+        formStatus.classList.add('is-error');
         formStatus.textContent =
           'Bitte fülle deinen Namen, eine gültige E-Mail-Adresse und eine kurze Nachricht aus.';
         return;
@@ -879,9 +943,78 @@
       const mailtoHref = `mailto:hallo@spurwechsel-laufen.de?subject=${subject}&body=${body}`;
 
       formStatus.hidden = false;
-      formStatus.style.backgroundColor = 'var(--accent-sage-soft)';
-      formStatus.style.color = 'var(--bg-pine)';
+      formStatus.classList.remove('is-error');
+      formStatus.classList.add('is-success');
       formStatus.innerHTML = `Vielen Dank, <strong>${name.replace(/[<>&"']/g, '')}</strong>! Deine Nachricht ist vorbereitet. <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">Jetzt im E-Mail-Programm öffnen</a>.`;
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Interactive Running Psychology Reflection (kopf-motivation.html)
+     ------------------------------------------------------------------------ */
+  const mindQuiz = document.getElementById('mind-quiz');
+  const mindResult = document.getElementById('mind-result');
+
+  if (mindQuiz && mindResult) {
+    const state = {
+      energy: 'ruhe',
+      hurdle: 'alltag',
+      numbers: 'druck',
+    };
+
+    const ENERGY_INSIGHTS = {
+      ruhe: {
+        title: 'Du tankst über Ruhe, Natur & Fokus',
+        tip: 'Plane mindestens einen Lauf pro Woche bewusst als „Kopf-frei-Runde“ ohne Musik oder Tempo-Ziel — am liebsten auf weichen Wald- oder Parkwegen.',
+      },
+      gruppe: {
+        title: 'Du blühst im Austausch & Miteinander auf',
+        tip: 'Verbindlichkeit über Menschen schlägt reine Willenskraft: Ein fester Wochen-Termin mit einer Laufpartnerin oder kleinen Gruppe macht Dranbleiben mühelos.',
+      },
+      ziel: {
+        title: 'Du liebst klare Entwicklung & sichtbare Meilensteine',
+        tip: 'Setz dir ein greifbares 8- bis 12-Wochen-Projekt (z. B. erste 5 km durchlaufen, sauberer Laufstil oder erster 10er) — und feiere auch Zwischenschritte wie Konstanz und Technik-Gefühl.',
+      },
+    };
+
+    const HURDLE_TIPS = {
+      alltag: '<strong>Gegen den vollen Alltag (Wenn-Dann-Plan):</strong> Lege feste Mini-Anker statt vager Vorsätze — z. B. „Wenn ich dienstags den Laptop schließe, ziehe ich sofort die bereitgelegten Laufschuhe an und laufe mindestens 15 Minuten.“',
+      zweifel: '<strong>Gegen Perfektionismus & Zweifel (10-Minuten-Regel):</strong> Erlaube dir ausdrücklich, nach 10 Minuten umzudrehen, wenn es sich wirklich zäh anfühlt. In 9 von 10 Fällen löst sich die Schwere genau nach Minute 8.',
+      tempo: '<strong>Gegen Überforderung (80-%-Gelassenheit):</strong> Wenn Laufen sich jedes Mal wie ein Kampf anfühlt, war meist nicht deine Disziplin zu klein — sondern das Starttempo zu hoch. Gehpausen und langsames Anlaufen sind Profi-Strategie.',
+    };
+
+    const NUMBER_TIPS = {
+      druck: '<strong>Umgang mit Uhr & Zahlen:</strong> Stell deine Uhr für lockere Läufe auf „nur Zeit“ oder dreh sie testweise nach innen. Verknüpfe Stolz mit deiner Konstanz und deinem Körpergefühl statt mit Pace-Screenshots.',
+      kompass: '<strong>Umgang mit Uhr & Zahlen:</strong> Nutze Daten als neugieriges Feedback statt als Bewertung — vergleiche dich nur mit deinem eigenen Verlauf über Monate, nie mit einzelnen Tagesformen anderer.',
+    };
+
+    function renderMindResult() {
+      const e = ENERGY_INSIGHTS[state.energy];
+      const h = HURDLE_TIPS[state.hurdle];
+      const n = NUMBER_TIPS[state.numbers];
+      mindResult.innerHTML = `
+        <span class="eyebrow" style="margin-bottom:0.45rem;">Dein persönlicher Trail-&amp;-Mind-Impuls</span>
+        <h3>${e.title}</h3>
+        <p>${e.tip}</p>
+        <ul class="editorial-list" style="margin-top:1rem;">
+          <li>${h}</li>
+          <li>${n}</li>
+        </ul>
+      `;
+    }
+
+    mindQuiz.querySelectorAll('.seg-btn[data-mind-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.mindGroup;
+        const val = btn.dataset.mindValue;
+        state[group] = val;
+        mindQuiz
+          .querySelectorAll(`.seg-btn[data-mind-group="${group}"]`)
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderMindResult();
+      });
+    });
+
+    renderMindResult();
   }
 })();

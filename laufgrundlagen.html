@@ -11,13 +11,7 @@
   <meta name="theme-color" content="#1A2D26">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=3">
   <script>(function(){try{var t=localStorage.getItem('spurwechsel-theme');if(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
@@ -49,12 +43,13 @@
             </button>
             <ul class="nav-dropdown-menu" id="nav-dropdown-menu" hidden>
               <li><a href="einstieg.html"><span class="nav-dropdown-num">01</span><span>Einstieg &amp; Ausrüstung</span><span class="nav-dropdown-sub">Schuhe, Puls vs. Gefühl &amp; Start-Checkliste</span></a></li>
-              <li><a href="laufgrundlagen.html" aria-current="page"><span class="nav-dropdown-num">02</span><span>Laufgrundlagen &amp; Technik</span><span class="nav-dropdown-sub">Haltung, Schritt, Atmung &amp; Lauf-ABC</span></a></li>
+              <li><a href="laufgrundlagen.html" aria-current="page"><span class="nav-dropdown-num">02</span><span>Laufgrundlagen &amp; Technik</span><span class="nav-dropdown-sub">Haltung, Schritt, Trail &amp; Lauf-ABC</span></a></li>
               <li><a href="trainingsaufbau.html"><span class="nav-dropdown-num">03</span><span>Trainingsaufbau</span><span class="nav-dropdown-sub">80/20-Regel, Beispielwochen &amp; 3+1</span></a></li>
               <li><a href="pace-rechner.html"><span class="nav-dropdown-num">04</span><span>Pace-Rechner</span><span class="nav-dropdown-sub">Persönliche Trainingszonen berechnen</span></a></li>
               <li><a href="kraft-praevention.html"><span class="nav-dropdown-num">05</span><span>Kraft &amp; Prävention</span><span class="nav-dropdown-sub">Stabi-Routine &amp; verletzungsfrei laufen</span></a></li>
               <li><a href="ernaehrung-regeneration.html"><span class="nav-dropdown-num">06</span><span>Ernährung &amp; Regeneration</span><span class="nav-dropdown-sub">Energie, Schlaf &amp; Entlastung</span></a></li>
-              <li><a href="wettkampf.html"><span class="nav-dropdown-num">07</span><span>Wettkampf-Vorbereitung</span><span class="nav-dropdown-sub">5 km, 10 km &amp; Halbmarathon</span></a></li>
+              <li><a href="wettkampf.html"><span class="nav-dropdown-num">07</span><span>Wettkampf-Vorbereitung</span><span class="nav-dropdown-sub">5 km, 10 km, HM &amp; Erster Trail</span></a></li>
+                <li><a href="kopf-motivation.html"><span class="nav-dropdown-num">08</span><span>Kopf &amp; Motivation</span><span class="nav-dropdown-sub">Psychologie, Routinen &amp; Fokus</span></a></li>
             </ul>
           </li>
           <li><a class="nav-link" href="index.html#angebote">Angebote</a></li>
@@ -120,7 +115,7 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <a href="index.html">Start</a>
     <a href="index.html#ueber-mich">Über mich</a>
-    <span class="mobile-drawer-label">Laufwissen · 7 Kapitel</span>
+    <span class="mobile-drawer-label">Laufwissen · 8 Kapitel</span>
     <div class="mobile-sublinks">
       <a href="einstieg.html"><span>01</span> Einstieg &amp; Ausrüstung</a>
       <a href="laufgrundlagen.html" aria-current="page"><span>02</span> Laufgrundlagen &amp; Technik</a>
@@ -129,6 +124,7 @@
       <a href="kraft-praevention.html"><span>05</span> Kraft &amp; Prävention</a>
       <a href="ernaehrung-regeneration.html"><span>06</span> Ernährung &amp; Regeneration</a>
       <a href="wettkampf.html"><span>07</span> Wettkampf-Vorbereitung</a>
+      <a href="kopf-motivation.html"><span>08</span> Kopf &amp; Motivation</a>
     </div>
     <a href="index.html#angebote">Angebote</a>
     <a href="index.html#faq">Häufige Fragen</a>
@@ -164,7 +160,7 @@
     <!-- Interactive Technique Guide -->
     <section class="section section--pine" aria-labelledby="technik-heading" style="padding-top:3.25rem;">
       <div class="container">
-        <h2 class="sr-only" id="technik-heading">Fünf Prinzipien für eine saubere Lauftechnik</h2>
+        <h2 class="sr-only" id="technik-heading">Sechs Prinzipien für eine saubere Lauftechnik</h2>
         <div class="technique-layout">
           <div class="technique-media reveal">
             <figure class="technique-photo">
@@ -305,6 +301,31 @@
                 </div>
               </div>
             </div>
+
+            <div class="technique-item">
+              <button class="technique-trigger" type="button" aria-expanded="false" aria-controls="tech-panel-6" id="tech-btn-6">
+                <span class="technique-trigger-left">
+                  <span class="technique-index">06</span>
+                  <span class="technique-title">Bergauf, Bergab &amp; Trail-Technik</span>
+                </span>
+                <span class="technique-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="technique-panel" id="tech-panel-6" role="region" aria-labelledby="tech-btn-6" hidden>
+                <p>
+                  Auf dem Trail zählt Kontrolle statt Tempo: <strong>Bergauf</strong> verkürzt du den Schritt, bleibst in der Hüfte aufrecht und darfst an steilen Stücken ganz selbstverständlich zügig gehen (<em>Power-Hiking</em>). <strong>Bergab</strong> lehnst du dich nicht bremsend nach hinten, sondern rollst mit weichen Knien, kurzen Schritten und etwas offeneren Armen für Balance locker hinab. Dein Blick scannt den Weg 3 bis 5 Meter voraus statt direkt vor den Zehen.
+                </p>
+                <div class="technique-cues">
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--good">Praxis-Bild</span>
+                    Leise, flinke Schritte bergab — die Arme balancieren wie auf einem schmalen Steg.
+                  </div>
+                  <div class="cue-box">
+                    <span class="cue-label cue-label--watch">Häufiger Fehler</span>
+                    Mit gestrecktem Bein und Rücklage bergab abbremsen — belastet Knie und Oberschenkel stark.
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -417,6 +438,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6" defer></script>
+  <script src="script.js?v=7" defer></script>
 </body>
 </html>
